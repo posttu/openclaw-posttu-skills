@@ -5,7 +5,7 @@ description: "Unified social media API, scheduler, unified inbox, social listeni
 
 # Posttu Workspace Unified Skill
 
-This central gateway teaches the agent how to operate the Posttu **social media API** workspace across **18+ platforms** via **650+ MCP tools** (`https://posttu.com/api/v1/mcp`, supporting MCP `2026-07-28` and `2025-11-25` Streamable HTTP), direct **HTTP REST API endpoints** (`https://posttu.com/api/v1/*`), and the official **TypeScript SDK (`@posttu/sdk`)** and CLI (`@posttu/cli`). Full docs: [docs.posttu.com](https://docs.posttu.com/mcp-server).
+This central gateway teaches the agent how to operate the Posttu **social media API** workspace across **18+ platforms** via **650+ MCP tools** (`https://posttu.com/api/v1/mcp`, supporting MCP `2026-07-28` and `2025-11-25` Streamable HTTP), direct **HTTP REST API endpoints** (`https://posttu.com/api/v1/*`), and the first-party **TypeScript SDK (`@posttu/sdk`)** and CLI (`@posttu/cli`). Full docs: [docs.posttu.com](https://docs.posttu.com/mcp-server).
 
 ## Progressive Disclosure References
 
