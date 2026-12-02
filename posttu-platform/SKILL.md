@@ -1,11 +1,11 @@
 ---
 name: posttu-platform
-description: "Manage connected platform channel accounts through Posttu's v1 platform APIs. Use this skill when the user wants to act on their own connected Mastodon, LinkedIn, Instagram, Bluesky, Facebook, Fanvue, Fansly, OnlyFans, Twitter, TikTok, Threads, YouTube, Pinterest, Reddit, Profile, RedGifs, Snapchat, Google Business accounts: read posts, comments, DMs and analytics; publish, edit or delete platform-native content; send direct messages; manage boards, vaults, walls, lists, fans, subscriptions, wallets and monetization. Requires connected channels and platform scopes (unlike public scraping)."
+description: "Operate connected creator and social media API accounts through Posttu's v1 platform APIs, 650+ MCP tools, and @posttu/sdk: OnlyFans API (Mass DM, vaults, fans), Fansly API (direct messaging, walls, tiers, earnings), Fanvue API (104 endpoints, Mass DM, webhooks), plus connected X/Twitter, Instagram, TikTok, LinkedIn, YouTube, Threads, Bluesky, Facebook, Pinterest, Reddit, Snapchat, Mastodon, Google Business, and RedGIFs accounts. Use this skill when the user wants to act on their own connected channels: read posts, comments, DMs, and analytics; publish, edit, or delete platform-native content; send direct messages or Mass DM broadcasts; manage boards, vaults, walls, lists, fans, subscriptions, wallets, and monetization. Requires connected channels and platform scopes (unlike public scraping)."
 ---
 
 # Posttu Platform APIs Unified Skill
 
-This skill teaches the agent how to operate **18+ connected platform channels** via Posttu's v1 platform API — both through **MCP Tool Calling** (`https://posttu.com/api/v1/mcp`) and direct **HTTP REST** execution (`https://posttu.com/api/v1/*`). Operations act on the authenticated creator/business account behind each connected channel. Full docs: [docs.posttu.com](https://docs.posttu.com/mcp-server).
+This skill teaches the agent how to operate **18+ connected social and creator channels** via Posttu's **social media API** — including the **OnlyFans API** (28 REST endpoints / 24+ MCP tools), **Fansly API** (82 REST endpoints / 81+ MCP tools), and **Fanvue API** (104 REST endpoints, MCP tools & webhooks) — through **MCP Tool Calling** (`https://posttu.com/api/v1/mcp`), direct **HTTP REST** execution (`https://posttu.com/api/v1/*`), or the **`@posttu/sdk`** TypeScript SDK. Operations act on the authenticated creator or business account behind each connected channel. Full docs: [docs.posttu.com](https://docs.posttu.com/mcp-server).
 
 ## When to use this skill
 

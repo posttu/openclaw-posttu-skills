@@ -4,9 +4,9 @@ This card outlines the governance, identity, and risk mitigations for the Posttu
 
 ## 1. Identity & Metadata
 * **Skill Name**: `posttu-platform`
-* **Version**: `2.0.0`
+* **Version**: `2.0.1`
 * **Maintainer / Owner**: Posttu Core Team (`support@posttu.com`)
-* **Target Integration**: Posttu MCP Server (`/api/v1/mcp`, MCP `2026-07-28` & `2025-11-25` Streamable HTTP)
+* **Target Integration**: Posttu MCP Server (`/api/v1/mcp`, MCP `2026-07-28` & `2025-11-25` Streamable HTTP), REST API (`/api/v1/*`), and `@posttu/sdk`
 
 ## 2. Capabilities
 This skill enables AI agents to operate connected platform channels via Posttu's v1 platform API:

@@ -1,11 +1,11 @@
 ---
 name: posttu-scraper
-description: "Scrape public social media data at scale without requiring OAuth channel connections. Use this skill when the user wants to fetch public profile details, videos, comments, posts, followers, transcripts, or search results from TikTok, Instagram, YouTube, X (Twitter), LinkedIn, Facebook, Reddit, and other supported platforms."
+description: "Public social media scraper API and MCP skill for TikTok scraper, Instagram scraper, YouTube scraper & transcripts, X (Twitter) scraper, Reddit scraper, LinkedIn, Facebook, and 27+ networks without requiring OAuth channel connections. Use this skill when the user wants social listening data or to fetch public profile details, videos, Reels, comments, posts, followers, transcripts, or search results via Posttu MCP tools, REST endpoints, or @posttu/sdk."
 ---
 
 # Posttu Scraper Unified Skill
 
-This skill teaches the agent how to retrieve public social media information using Posttu's 164 public scraper MCP tools (`scrape_*`) at `https://posttu.com/api/v1/mcp` or REST endpoints (`https://posttu.com/api/v1/scrape/*`). Full docs: [docs.posttu.com](https://docs.posttu.com/mcp-reference/scrapers/overview).
+This skill teaches the agent how to run public **social media scraper** queries (including **TikTok**, **Instagram**, **YouTube**, **X/Twitter**, **Reddit**, **LinkedIn**, and **Facebook** across 27+ platforms) using Posttu's **164 public scraper MCP tools** (`scrape_*`) at `https://posttu.com/api/v1/mcp`, REST endpoints (`https://posttu.com/api/v1/scrape/*`), or the **`@posttu/sdk`** TypeScript SDK. Full docs: [docs.posttu.com](https://docs.posttu.com/mcp-reference/scrapers/overview).
 
 ## Prerequisites & Scopes
 
