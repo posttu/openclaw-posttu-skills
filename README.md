@@ -16,7 +16,7 @@ Each skill uses progressive disclosure (`SKILL.md` + domain-scoped `references/*
 | Skill | Path | Scope | Description |
 | :--- | :--- | :--- | :--- |
 | **`posttu`** | [`./posttu`](./posttu) | Core workspace | Scheduling, drafts, bulk uploads, approvals, calendars, tags, unified inbox, social listening, and DAG automation workflows. |
-| **`posttu-platform`** | [`./posttu-platform`](./posttu-platform) | 18+ connected channels (462 tools) | Platform-native actions on connected X, LinkedIn, Instagram, TikTok, YouTube, Threads, Bluesky, Facebook, Reddit, Pinterest, Snapchat, Mastodon, Google Business, OnlyFans, Fansly, Fanvue, and RedGIFs accounts. |
+| **`posttu-platform`** | [`./posttu-platform`](./posttu-platform) | 18+ connected channels (456 tools) | Platform-native actions on connected X, LinkedIn, Instagram, TikTok, YouTube, Threads, Bluesky, Facebook, Reddit, Pinterest, Snapchat, Mastodon, Google Business, OnlyFans, Fansly, Fanvue, and RedGIFs accounts. |
 | **`posttu-scraper`** | [`./posttu-scraper`](./posttu-scraper) | 27+ public networks (164 tools) | Unauthenticated public profile, video, post, comment, search, and transcript extraction (requires `scrape:read`). |
 
 ---
