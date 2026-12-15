@@ -31,8 +31,8 @@ Listing, creating, updating, deleting tags, and attaching or removing tags on po
 Reading direct messages, comments, mentions, and reviews; sending DMs, comments, and mass messages; moderating items; and configuring social listening keyword monitors and analytics:
 - Read **[inbox.md](references/inbox.md)**
 
-### 5. Automation Workflows (17 tools)
-Creating, updating, deleting, activating, publishing, and testing automation workflows; configuring triggers and step nodes; inspecting runs; and browsing integration pieces:
+### 5. Simple Automations & Workflows (27 tools)
+Browsing Simple Automation templates (Auto-Plug, IG/FB Comment-to-DM, Auto-Repost, Auto-Repurpose, Moderation, Auto-Cleanup), creating/updating/dry-running/attaching rules across Global, Channel, and Post scopes, converting Simple Automations to DAG flows, and managing full node-based workflows:
 - Read **[workflows.md](references/workflows.md)**
 
 ### 6. Connected Platform APIs (`posttu-platform` skill)
@@ -40,3 +40,7 @@ For platform-native operations on **connected platform channels** (Mastodon, Lin
 
 ### 7. Public Social Media Scrapers (`posttu-scraper` skill)
 For **public, unauthenticated** profile, post, video, comment, or search scraping across 27+ platforms, switch to the **`posttu-scraper`** skill.
+
+### 8. Workspace webhook subscriptions (7 tools)
+
+Read [webhooks.md](references/webhooks.md) for event discovery, private samples, HTTPS receivers, pausing, resuming and removal. Confirm the destination and event selection before forwarding workspace data.
