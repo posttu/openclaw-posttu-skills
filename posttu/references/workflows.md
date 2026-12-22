@@ -26,7 +26,7 @@ Covers all 10 **Simple Automations** tools (`/api/v1/automations/*`) and all 17 
    - For `schedule` triggers, ALWAYS set `settings.scheduleType` (`"cron"`, `"interval"`, or `"preset"`) plus the corresponding field (`settings.cronExpression`, `settings.intervalValue`/`intervalUnit`, or `settings.preset`) and optional `settings.timezone` — leaving `settings: {}` falls back to daily 9:00 AM UTC even if top-level `cronExpression` is passed.
    - For `webhook` triggers, retrieve the public URL via REST `GET /api/v1/workflow/{id}/webhook` (`https://posttu.com/api/workflows/{id}`).
 4. **Build steps**: Call `upsert_workflow_step` sequentially (`afterStepId` / `previousStepId`), inside condition branches (`parentStepId` + `branchId`), or inside loops (`parentStepId`).
-5. **Test draft**: Call `test_workflow` with optional `triggerPayload` (for webhook workflows referencing `trigger.body.*`, nest fields under `{ "body": { ... } }`), then inspect `get_workflow_run_details`.
+5. **Test draft**: Confirm the destinations of live draft actions before running. Both `started` and `queued` indicate acceptance. Call `test_workflow` with optional `triggerPayload` (for webhook workflows referencing `trigger.body.*`, nest fields under `{ "body": { ... } }`), then inspect `get_workflow_run_details`.
 6. **Publish**: Call `publish_workflow` — this creates an immutable release version **and automatically activates** production schedules and listeners. Use `activate_workflow` (`isActive: false` / `true`) to pause or re-activate an already-published workflow.
 
 ---
