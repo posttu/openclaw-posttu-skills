@@ -8,7 +8,7 @@ These tools act on a **connected Fansly channel** in your Posttu workspace — u
 - An API key or OAuth token granted the listed scopes (`fansly:read` for reads, `fansly:write` for mutations).
 
 **Dual execution:** every MCP tool maps 1:1 to the public REST API — call `POST https://posttu.com/api/v1/<endpoint-path>` with the same JSON body and `Authorization: Bearer <token>`.
-## Tools (83)
+## Tools (82)
 
 ## Account
 
@@ -502,13 +502,6 @@ List Fansly wallet transactions. Fetches wallet transaction history for a date r
 - Scope: `fansly:read`
 - REST: `POST /api/v1/fansly/wallet/transactions`
 - Params: `channelId` (Required), `before` (Optional), `after` (Optional), `limit` (Optional), `offset` (Optional)
-### `fansly_wallet_refund`
-
-Refund a Fansly transaction. Refunds a wallet transaction.
-
-- Scope: `fansly:write`
-- REST: `POST /api/v1/fansly/wallet/refund`
-- Params: `channelId` (Required), `transactionId` (Required)
 
 ## Earnings
 

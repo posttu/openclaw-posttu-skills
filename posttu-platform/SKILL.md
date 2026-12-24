@@ -42,7 +42,7 @@ Progressive disclosure: read only the reference file for the platform in questio
 ### Fanvue (103 tools)
 - **[fanvue.md](references/fanvue.md)**
 
-### Fansly (83 tools)
+### Fansly (82 tools)
 - **[fansly.md](references/fansly.md)**
 
 ### OnlyFans (29 tools)

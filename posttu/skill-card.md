@@ -4,7 +4,7 @@ This card outlines the governance, identity, and risk mitigations for the Posttu
 
 ## 1. Identity & Metadata
 * **Skill Name**: `posttu`
-* **Version**: `2.3.0`
+* **Version**: `2.3.1`
 * **Maintainer / Owner**: Posttu Core Team (`support@posttu.com`)
 * **Target Integration**: Posttu MCP Server (`/api/v1/mcp`, MCP `2026-07-28` & `2025-11-25` Streamable HTTP), REST API (`/api/v1/*`), and `@posttu/sdk`
 

@@ -1,11 +1,11 @@
 ---
 name: posttu
-description: "Unified social media API, scheduler, unified inbox, social listening, and workflow automation skill for Posttu (713 MCP tools & @posttu/sdk across 18+ channels including OnlyFans, Fansly, Fanvue, X, Instagram, TikTok, LinkedIn, and YouTube). Use this skill when the user wants to: (1) List connected channels, finalize media, or draft, schedule, update, delete, bulk-upload, approve, or reject social media posts, (2) View calendar schedules or manage and attach custom workspace tags, (3) Inspect, read, pin, prioritize, archive, moderate, or reply to direct messages, Mass DMs, comments, and mentions in the unified inbox or track social listening keywords and sentiment, (4) Create, configure, publish, activate, test, or monitor automation workflows and integration pieces."
+description: "Unified social media API, scheduler, unified inbox, social listening, and workflow automation skill for Posttu (712 MCP tools & @posttu/sdk across 18+ channels including OnlyFans, Fansly, Fanvue, X, Instagram, TikTok, LinkedIn, and YouTube). Use this skill when the user wants to: (1) List connected channels, finalize media, or draft, schedule, update, delete, bulk-upload, approve, or reject social media posts, (2) View calendar schedules or manage and attach custom workspace tags, (3) Inspect, read, pin, prioritize, archive, moderate, or reply to direct messages, Mass DMs, comments, and mentions in the unified inbox or track social listening keywords and sentiment, (4) Create, configure, publish, activate, test, or monitor automation workflows and integration pieces."
 ---
 
 # Posttu Workspace Unified Skill
 
-This central gateway teaches the agent how to operate the Posttu **social media API** workspace across **18+ platforms** via **713 MCP tools** (`https://posttu.com/api/v1/mcp`, supporting MCP `2026-07-28` and `2025-11-25` Streamable HTTP), direct **HTTP REST API endpoints** (`https://posttu.com/api/v1/*`), and the first-party **TypeScript SDK (`@posttu/sdk`)** and CLI (`@posttu/cli`). Full docs: [docs.posttu.com](https://docs.posttu.com/mcp-server).
+This central gateway teaches the agent how to operate the Posttu **social media API** workspace across **18+ platforms** via **712 MCP tools** (`https://posttu.com/api/v1/mcp`, supporting MCP `2026-07-28` and `2025-11-25` Streamable HTTP), direct **HTTP REST API endpoints** (`https://posttu.com/api/v1/*`), and the first-party **TypeScript SDK (`@posttu/sdk`)** and CLI (`@posttu/cli`). Full docs: [docs.posttu.com](https://docs.posttu.com/mcp-server).
 
 ## Verify publication before sending again
 
