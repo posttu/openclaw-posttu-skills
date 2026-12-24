@@ -8,7 +8,7 @@ These tools act on a **connected OnlyFans channel** in your Posttu workspace —
 - An API key or OAuth token granted the listed scopes (`onlyfans:read` for reads, `onlyfans:write` for mutations).
 
 **Dual execution:** every MCP tool maps 1:1 to the public REST API — call `POST https://posttu.com/api/v1/<endpoint-path>` with the same JSON body and `Authorization: Bearer <token>`.
-## Tools (24)
+## Tools (29)
 
 ## Account
 
@@ -29,6 +29,41 @@ Get OnlyFans subscriber counts. Returns subscriber counts for the given channel.
 
 ## Posts
 
+### `onlyfans_posts_list`
+
+List OnlyFans posts. Returns published posts newest first. Pass tailMarker as beforePublishTime for the next page when hasMore is true. The default limit is 10.
+
+- Scope: `onlyfans:read`
+- REST: `POST /api/v1/onlyfans/posts/list`
+- Params: `channelId` (Required), `limit` (Optional), `beforePublishTime` (Optional)
+### `onlyfans_posts_scheduled_list`
+
+List scheduled OnlyFans posts. Returns posts only for an inclusive date range. Supply filter[publishDate] and filter[publishDateEnd] as YYYY-MM-DD and filter[timeZone] as an IANA time zone. The default limit is 20.
+
+- Scope: `onlyfans:read`
+- REST: `POST /api/v1/onlyfans/posts/scheduled/list`
+- Params: `channelId` (Required), `filter[publishDate]` (Required), `filter[publishDateEnd]` (Required), `filter[timeZone]` (Optional), `limit` (Optional), `offset` (Optional)
+### `onlyfans_schedules_calendar`
+
+Read the OnlyFans calendar. Returns posts and chats for an inclusive date range. Use YYYY-MM-DD for both dates and the same date twice for one day. The time zone defaults to GMT. Use offset and limit to page through entries.
+
+- Scope: `onlyfans:read`
+- REST: `POST /api/v1/onlyfans/schedules/calendar`
+- Params: `channelId` (Required), `filter[publishDate]` (Required), `filter[publishDateEnd]` (Required), `filter[timeZone]` (Optional), `limit` (Optional), `offset` (Optional)
+### `onlyfans_schedules_later_post`
+
+List OnlyFans posts saved for later. Returns the post queue saved for later. The default limit is 10.
+
+- Scope: `onlyfans:read`
+- REST: `POST /api/v1/onlyfans/schedules/later/post`
+- Params: `channelId` (Required), `limit` (Optional)
+### `onlyfans_schedules_later_chat`
+
+List OnlyFans chats saved for later. Returns the chat queue saved for later. The default limit is 10.
+
+- Scope: `onlyfans:read`
+- REST: `POST /api/v1/onlyfans/schedules/later/chat`
+- Params: `channelId` (Required), `limit` (Optional)
 ### `onlyfans_posts_get`
 
 Get an OnlyFans post. Retrieves a single OnlyFans post by ID, including media, pricing and stats.
@@ -114,16 +149,13 @@ Send an OnlyFans direct message. Sends a direct message (optionally PPV with pri
 - Scope: `onlyfans:write`
 - REST: `POST /api/v1/onlyfans/conversations/message/send`
 - Params: `channelId` (Required), `platform` (Required), `messageData` (Required), `chatId` (Required), `recipientId` (Optional), `skipFollowUpCancellation` (Optional)
+### `onlyfans_conversations_message_stats`
 
-## Broadcasts
+Get OnlyFans message statistics. Returns delivery, view, purchase count/revenue, and reaction statistics for an OnlyFans message by its queue ID.
 
-### `onlyfans_broadcasts`
-
-Send an OnlyFans mass message broadcast. Sends a mass message broadcast (optionally PPV) to fans in the given lists, optionally restricted to fans currently online.
-
-- Scope: `onlyfans:write`
-- REST: `POST /api/v1/onlyfans/broadcasts`
-- Params: `channelId` (Required), `text` (Optional), `price` (Optional), `mediaIds` (Optional), `previewMediaIds` (Optional), `user_lists` (Optional), `online_only` (Optional), `excluded_user_lists` (Optional), `sendMessageArgs` (Optional)
+- Scope: `onlyfans:read`
+- REST: `POST /api/v1/onlyfans/conversations/message/stats`
+- Params: `channelId` (Required), `queueId` (Required)
 
 ## Lists
 
@@ -181,16 +213,16 @@ List restricted OnlyFans fans. Lists fans restricted by the creator, with pagina
 - Params: `channelId` (Required), `limit` (Optional), `offset` (Optional)
 ### `onlyfans_fans_block`
 
-Block an OnlyFans fan. Blocks a fan and returns the resulting blocked fans list.
+List blocked OnlyFans fans. Read-only alias for /fans/blocked. Returns a paginated list without changing fan access.
 
-- Scope: `onlyfans:write`
+- Scope: `onlyfans:read`
 - REST: `POST /api/v1/onlyfans/fans/block`
 - Params: `channelId` (Required), `limit` (Optional), `offset` (Optional)
 ### `onlyfans_fans_restrict`
 
-Restrict an OnlyFans fan. Restricts a fan and returns the resulting restricted fans list.
+List restricted OnlyFans fans. Read-only alias for /fans/restricted. Returns a paginated list without changing fan access.
 
-- Scope: `onlyfans:write`
+- Scope: `onlyfans:read`
 - REST: `POST /api/v1/onlyfans/fans/restrict`
 - Params: `channelId` (Required), `limit` (Optional), `offset` (Optional)
 

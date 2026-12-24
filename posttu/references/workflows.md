@@ -46,6 +46,8 @@ Covers all 10 **Simple Automations** tools (`/api/v1/automations/*`) and all 17 
 - **Publish Draft (and Activate)**: `publish_workflow` (Scope: `workflows:write`) → `POST /api/v1/workflow/{id}/publish` (Path: `id`; optional Body: `note`). Requires a configured trigger on the draft; promotes an immutable snapshot and activates triggers.
 - **Pause / Re-Activate**: `activate_workflow` (Scope: `workflows:write`) → `POST /api/v1/workflow/{id}/active` (Path: `id`; Body: `isActive` boolean required). Requires a published version.
 
+Publishing creates a new production version on every call. Check the current version before repeating. Use `get_workflow_webhook` (`GET /api/v1/workflow/{id}/webhook`, `workflows:read`) to retrieve a private URL. Verify `isWebhookTrigger` before use.
+
 ### 4. Configuring Triggers & Steps
 - **Set Trigger**: `set_workflow_trigger` (Scope: `workflows:write`) → `POST /api/v1/workflow/{id}/trigger`
   - Parameters: `id` (path, required), `name` (string, required), `displayName` (string, required), `settings` (object, optional), `cronExpression` (string, optional).

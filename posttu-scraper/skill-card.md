@@ -4,7 +4,7 @@ This card outlines the governance, identity, and risk mitigations for the Posttu
 
 ## 1. Identity & Metadata
 * **Skill Name**: `posttu-scraper`
-* **Version**: `2.0.1`
+* **Version**: `2.0.2`
 * **Maintainer / Owner**: Posttu Core Team (`support@posttu.com`)
 * **Target Integration**: Posttu MCP Server (`/api/v1/mcp`, Streamable HTTP `2026-07-28` & `2025-11-25`), REST API (`/api/v1/scrape/*`), and `@posttu/sdk`
 * **Required Scope**: `scrape:read` (or `mcp:full`)

@@ -8,7 +8,7 @@ These tools act on a **connected Fanvue channel** in your Posttu workspace — u
 - An API key or OAuth token granted the listed scopes (`fanvue:read` for reads, `fanvue:write` for mutations).
 
 **Dual execution:** every MCP tool maps 1:1 to the public REST API — call `POST https://posttu.com/api/v1/<endpoint-path>` with the same JSON body and `Authorization: Bearer <token>`.
-## Tools (104)
+## Tools (103)
 
 ## Account
 
@@ -336,13 +336,6 @@ Send a Fanvue typing indicator
 - Scope: `fanvue:write`
 - REST: `POST /api/v1/fanvue/conversations/typing`
 - Params: `channelId` (Required), `userUuid` (Required)
-### `fanvue_broadcasts_send`
-
-Send a Fanvue mass message
-
-- Scope: `fanvue:write`
-- REST: `POST /api/v1/fanvue/broadcasts/send`
-- Params: `channelId` (Required), `text` (Optional), `price` (Optional), `mediaUuids` (Optional), `mediaIds` (Optional), `includedLists` (Optional), `excludedLists` (Optional)
 ### `fanvue_broadcasts_list`
 
 List Fanvue mass messages
@@ -446,11 +439,11 @@ Insights earnings summary
 - Params: `channelId` (Required), `creatorUserUuid` (Required)
 ### `fanvue_fans_insights`
 
-Insights fans
+Get insights for one Fanvue fan
 
 - Scope: `fanvue:read`
 - REST: `POST /api/v1/fanvue/fans/insights`
-- Params: `channelId` (Required), `creatorUserUuid` (Required)
+- Params: `channelId` (Required), `creatorUserUuid` (Required), `userUuid` (Required)
 
 ## Tools
 

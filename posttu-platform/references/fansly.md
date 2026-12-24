@@ -8,7 +8,7 @@ These tools act on a **connected Fansly channel** in your Posttu workspace — u
 - An API key or OAuth token granted the listed scopes (`fansly:read` for reads, `fansly:write` for mutations).
 
 **Dual execution:** every MCP tool maps 1:1 to the public REST API — call `POST https://posttu.com/api/v1/<endpoint-path>` with the same JSON body and `Authorization: Bearer <token>`.
-## Tools (75)
+## Tools (83)
 
 ## Account
 
@@ -101,7 +101,7 @@ Delete a Fansly post. Deletes a Fansly post and marks it deleted in the workspac
 - Params: `channelId` (Required), `postId` (Required)
 ### `fansly_posts_list`
 
-List Fansly posts. Lists the channel's posts with normalized text, media URLs and engagement stats.
+List Fansly posts. Lists the channel's posts with normalized text, media URLs and engagement stats. Pass nextCursor as cursor until the page is empty or nextCursor is null.
 
 - Scope: `fansly:read`
 - REST: `POST /api/v1/fansly/posts/list`
@@ -207,6 +207,41 @@ Get Fansly media by IDs. Fetches Fansly media items for the given media IDs.
 - Scope: `fansly:read`
 - REST: `POST /api/v1/fansly/media/get`
 - Params: `channelId` (Required), `ids` (Required)
+### `fansly_media_account_get`
+
+Get Fansly account media offers by IDs. Fetches Fansly account media offers for the given offer IDs, including permissions, pricing, and sale statistics.
+
+- Scope: `fansly:read`
+- REST: `POST /api/v1/fansly/media/account/get`
+- Params: `channelId` (Required), `ids` (Required)
+### `fansly_media_bundles_get`
+
+Get Fansly media bundles by IDs. Fetches Fansly account media bundles for the given bundle IDs, including permissions, pricing, and sale statistics.
+
+- Scope: `fansly:read`
+- REST: `POST /api/v1/fansly/media/bundles/get`
+- Params: `channelId` (Required), `ids` (Required)
+### `fansly_media_permissions_update`
+
+Update Fansly media offer permissions. Updates access permissions, price, whitelist, or tags on an account media item or media bundle.
+
+- Scope: `fansly:write`
+- REST: `POST /api/v1/fansly/media/permissions/update`
+- Params: `channelId` (Required), `id` (Required), `offerKind` (Optional), `permissions` (Required), `price` (Optional), `whitelist` (Optional), `tags` (Optional)
+### `fansly_media_purchase_history`
+
+Get Fansly media purchase history. Fetches buyer purchase order history for a Fansly account media offer or media bundle.
+
+- Scope: `fansly:read`
+- REST: `POST /api/v1/fansly/media/purchase-history`
+- Params: `channelId` (Required), `accountMediaId` (Optional), `accountMediaBundleId` (Optional), `before` (Optional), `limit` (Optional), `accountQuery` (Optional), `accountIds` (Optional)
+### `fansly_media_offers_location`
+
+List Fansly media offers by location. Fetches media offers shared within a specific location such as a direct message conversation.
+
+- Scope: `fansly:read`
+- REST: `POST /api/v1/fansly/media/offers/location`
+- Params: `channelId` (Required), `locationId` (Required), `locationType` (Optional), `accountId` (Optional), `mediaType` (Optional), `before` (Optional), `after` (Optional), `limit` (Optional), `offset` (Optional)
 ### `fansly_media_delete`
 
 Delete Fansly media. Deletes a media item by ID.
@@ -536,6 +571,27 @@ Get Fansly broadcast stats. Fetches paginated broadcast message statistics, opti
 - Scope: `fansly:read`
 - REST: `POST /api/v1/fansly/analytics/broadcast`
 - Params: `channelId` (Required), `before` (Optional), `limit` (Optional), `broadcastId` (Optional)
+### `fansly_analytics_broadcast_deleted`
+
+Get deleted Fansly broadcast stats. Fetches paginated statistics for deleted broadcast messages, optionally filtered to a single broadcast ID.
+
+- Scope: `fansly:read`
+- REST: `POST /api/v1/fansly/analytics/broadcast/deleted`
+- Params: `channelId` (Required), `before` (Optional), `limit` (Optional), `broadcastId` (Optional)
+### `fansly_analytics_media_detail`
+
+Get Fansly creator media detail stats. Fetches detailed analytics for a single media offer, including totals, daily and hourly series, viewer retention, and tag performance.
+
+- Scope: `fansly:read`
+- REST: `POST /api/v1/fansly/analytics/media/detail`
+- Params: `channelId` (Required), `mediaOfferId` (Required), `source` (Optional), `after` (Optional), `before` (Optional), `overwriteAccountId` (Optional)
+### `fansly_analytics_media_top`
+
+Get Fansly creator top media stats. Fetches top-performing media offers for a date range ranked by views, unique viewers, watch time, or completed views.
+
+- Scope: `fansly:read`
+- REST: `POST /api/v1/fansly/analytics/media/top`
+- Params: `channelId` (Required), `source` (Optional), `mediaType` (Optional), `after` (Optional), `before` (Optional), `orderBy` (Optional), `limit` (Optional), `overwriteAccountId` (Optional)
 
 ## Lists
 
