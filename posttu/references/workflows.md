@@ -4,8 +4,14 @@ Covers all 10 **Simple Automations** tools (`/api/v1/automations/*`) and all 17 
 
 > Note: Use **Simple Automations** for template-driven or rule-based social automations (Auto-Plug, IG/FB Comment-to-DM price replies, Auto-Repost, Auto-Repurpose, Moderation, Auto-Cleanup) across `GLOBAL`, `CHANNEL`, or `POST` scopes. Upgrade to the DAG Workflow Builder (`convert_automation_to_dag`) when branching, loops, custom JS code, or third-party integrations are required. Management DAG REST endpoints use singular `/api/v1/workflow/*`. Public inbound webhook URLs returned by `GET /api/v1/workflow/{id}/webhook` use `/api/workflows/{id}`.
 
+## Find automation templates
+
+Use [list_automation_templates](https://docs.posttu.com/api-reference/automations/list-templates) on the full MCP server with `workflows:read`. Call with `{}` to discover `data.platforms`, `data.categories` and `data.triggers`. Try `{"platforms":["BLUESKY","MASTODON"],"category":"comment_to_dm","triggers":["new_dm"]}` or `{"triggers":["rss"]}`. Each list matches any value. All supplied filters must match.
+
+Use `TWITTER` for X. A template with an empty `supportedPlatforms` list has no platform restriction. Use `category` for one category ID and `triggers` for event IDs. For RSS, platforms are destinations. Supply the feed URL and channel IDs in the template configuration before activation.
+
 ## Simple Automations Operations (10 tools)
-- **List Templates**: `list_automation_templates` (Scope: `workflows:read`) → `GET /api/v1/automations/templates` (optional `platforms`, `category`).
+- **List Templates**: `list_automation_templates` (Scope: `workflows:read`) → `GET /api/v1/automations/templates` (optional `platforms`, `category`, `triggers`).
 - **List Automations**: `list_automations` (Scope: `workflows:read`) → `GET /api/v1/automations` (optional `scope`, `channelId`, `postId`, `includeCompleted`, `onlyReusable`).
 - **Create Automation**: `create_automation` (Scope: `workflows:write`) → `POST /api/v1/automations` (`name`, optional `templateId`, `scope`, `channelIds`, `postIds`, `platforms`, `config`, `isActive`, `isOneOff`).
 - **Get Automation**: `get_automation` (Scope: `workflows:read`) → `GET /api/v1/automations/{id}`.
