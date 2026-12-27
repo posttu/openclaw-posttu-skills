@@ -73,7 +73,7 @@ Send a Facebook DM
 
 - Scope: `facebook:write`
 - REST: `POST /api/v1/facebook/conversations/message/send`
-- Params: `channelId` (Required), `chatId` (Required), `messageData` (Required)
+- Params: `channelId` (Required), `chatId` (Required), `messageData` (Required), `idempotencyKey` (Optional)
 ### `facebook_conversations_get`
 
 Get a Facebook conversation
@@ -115,14 +115,14 @@ Send a Facebook media attachment
 
 - Scope: `facebook:write`
 - REST: `POST /api/v1/facebook/conversations/message/send/media`
-- Params: `channelId` (Required), `chatId` (Required), `type` (Required), `url` (Required), `isReusable` (Optional), `messagingType` (Optional)
+- Params: `channelId` (Required), `chatId` (Required), `type` (Required), `url` (Required), `isReusable` (Optional), `messagingType` (Optional), `idempotencyKey` (Optional)
 ### `facebook_conversations_message_send_images`
 
 Send Facebook images in a conversation
 
 - Scope: `facebook:write`
 - REST: `POST /api/v1/facebook/conversations/message/send/images`
-- Params: `channelId` (Required), `chatId` (Required), `imageUrls` (Required), `messagingType` (Optional)
+- Params: `channelId` (Required), `chatId` (Required), `imageUrls` (Required), `messagingType` (Optional), `idempotencyKey` (Optional)
 
 ## Posts
 
@@ -146,7 +146,7 @@ Delete Facebook posts
 
 - Scope: `facebook:write`
 - REST: `POST /api/v1/facebook/posts/delete`
-- Params: `channelId` (Required), `postIds` (Required)
+- Params: `channelId` (Required), `postIds` (Required), `idempotencyKey` (Optional)
 ### `facebook_posts_overview`
 
 Get Facebook post overview metrics
@@ -163,18 +163,18 @@ Create a Facebook comment
 
 - Scope: `facebook:write`
 - REST: `POST /api/v1/facebook/posts/comments/create`
-- Params: `channelId` (Required), `externalCommentId` (Optional), `externalPostId` (Optional), `messageData` (Required)
+- Params: `channelId` (Required), `externalCommentId` (Optional), `externalPostId` (Optional), `messageData` (Required), `idempotencyKey` (Optional)
 ### `facebook_posts_comments_delete`
 
 Delete a Facebook comment
 
 - Scope: `facebook:write`
 - REST: `POST /api/v1/facebook/posts/comments/delete`
-- Params: `channelId` (Required), `externalCommentId` (Required)
+- Params: `channelId` (Required), `externalCommentId` (Required), `idempotencyKey` (Optional)
 ### `facebook_posts_comments_hide`
 
 Hide a Facebook comment
 
 - Scope: `facebook:write`
 - REST: `POST /api/v1/facebook/posts/comments/hide`
-- Params: `channelId` (Required), `externalCommentId` (Required)
+- Params: `channelId` (Required), `externalCommentId` (Required), `idempotencyKey` (Optional)

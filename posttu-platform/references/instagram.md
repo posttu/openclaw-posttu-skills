@@ -42,7 +42,7 @@ Send an Instagram DM
 
 - Scope: `instagram:write`
 - REST: `POST /api/v1/instagram/conversations/message/send`
-- Params: `channelId` (Required), `chatId` (Required), `messageData` (Required)
+- Params: `channelId` (Required), `chatId` (Required), `messageData` (Required), `idempotencyKey` (Optional)
 
 ## Analytics
 
@@ -121,21 +121,21 @@ Create an Instagram comment
 
 - Scope: `instagram:write`
 - REST: `POST /api/v1/instagram/posts/comments/create`
-- Params: `channelId` (Required), `externalCommentId` (Optional), `externalPostId` (Optional), `messageData` (Required), `isReply` (Optional)
+- Params: `channelId` (Required), `externalCommentId` (Optional), `externalPostId` (Optional), `messageData` (Required), `isReply` (Optional), `idempotencyKey` (Optional)
 ### `instagram_posts_comments_delete`
 
 Delete an Instagram comment
 
 - Scope: `instagram:write`
 - REST: `POST /api/v1/instagram/posts/comments/delete`
-- Params: `channelId` (Required), `externalCommentId` (Required)
+- Params: `channelId` (Required), `externalCommentId` (Required), `idempotencyKey` (Optional)
 ### `instagram_posts_comments_hide`
 
 Hide an Instagram comment
 
 - Scope: `instagram:write`
 - REST: `POST /api/v1/instagram/posts/comments/hide`
-- Params: `channelId` (Required), `externalCommentId` (Required), `hide` (Optional)
+- Params: `channelId` (Required), `externalCommentId` (Required), `hide` (Optional), `idempotencyKey` (Optional)
 ### `instagram_posts_comments_get`
 
 Get an Instagram comment

@@ -52,7 +52,7 @@ Search Snapchat users. Searches Snapchat public profiles by name.
 
 ### `snapchat_posts_get`
 
-Get Snapchat posts. Retrieves Snapchat posts by ID, including media URLs and engagement stats.
+Get Snapchat posts. Look up 1–20 Snapchat posts. Bare IDs select Spotlights. You can also prefix an ID with spotlight:, story: or saved_story:. Check partial and each post’s code and skipped fields before using the available media and stats.
 
 - Scope: `snapchat:read`
 - REST: `POST /api/v1/snapchat/posts/get`
@@ -63,7 +63,7 @@ Get a Snapchat post overview. Returns an overview of the channel's Snapchat post
 
 - Scope: `snapchat:read`
 - REST: `POST /api/v1/snapchat/posts/overview`
-- Params: `channelId` (Required)
+- Params: `channelId` (Required), `limit` (Optional), `cursor` (Optional)
 
 ## Stories
 
@@ -121,4 +121,4 @@ Get Snapchat analytics stats. Returns engagement stats for a Snapchat profile, s
 
 - Scope: `snapchat:read`
 - REST: `POST /api/v1/snapchat/analytics/stats`
-- Params: `channelId` (Required), `type` (Required), `id` (Optional)
+- Params: `channelId` (Required), `type` (Required), `id` (Optional), `limit` (Optional), `cursor` (Optional)

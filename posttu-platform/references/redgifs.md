@@ -49,7 +49,7 @@ Create a RedGifs alias link. Create an alternate URL for a clip. RedGifs require
 
 - Scope: `redgifs:write`
 - REST: `POST /api/v1/redgifs/posts/aliases/create`
-- Params: `channelId` (Required), `gifId` (Required)
+- Params: `channelId` (Required), `gifId` (Required), `idempotencyKey` (Optional)
 ### `redgifs_posts_aliases_list`
 
 List a gif's alias links. Requires a verified RedGifs creator. Pass the clip ID as gifId. A missing or inaccessible alias list may return HTTP 404.
@@ -70,28 +70,28 @@ Delete a RedGifs alias link. Remove an alias and keep the original clip. Pass th
 
 - Scope: `redgifs:write`
 - REST: `POST /api/v1/redgifs/posts/aliases/delete`
-- Params: `channelId` (Required), `aliasId` (Required)
+- Params: `channelId` (Required), `aliasId` (Required), `idempotencyKey` (Optional)
 ### `redgifs_posts_hide`
 
 Hide a RedGifs gif. Hides a gif from the home and/or trending feeds without unpublishing it.
 
 - Scope: `redgifs:write`
 - REST: `POST /api/v1/redgifs/posts/hide`
-- Params: `channelId` (Required), `gifId` (Required), `home` (Required), `trending` (Required)
+- Params: `channelId` (Required), `gifId` (Required), `home` (Required), `trending` (Required), `idempotencyKey` (Optional)
 ### `redgifs_posts_update`
 
 Update a RedGifs gif. Patches a gif's description, tags, niches, sexuality, publish state and feed visibility.
 
 - Scope: `redgifs:write`
 - REST: `POST /api/v1/redgifs/posts/update`
-- Params: `channelId` (Required), `gifId` (Required), `description` (Optional), `tags` (Optional), `niches` (Optional), `sexuality` (Optional), `published` (Optional), `hideHome` (Optional), `hideTrending` (Optional)
+- Params: `channelId` (Required), `gifId` (Required), `description` (Optional), `tags` (Optional), `niches` (Optional), `sexuality` (Optional), `published` (Optional), `hideHome` (Optional), `hideTrending` (Optional), `idempotencyKey` (Optional)
 ### `redgifs_posts_delete`
 
 Delete a RedGifs gif. Permanently deletes a RedGifs gif.
 
 - Scope: `redgifs:write`
 - REST: `POST /api/v1/redgifs/posts/delete`
-- Params: `channelId` (Required), `gifId` (Required)
+- Params: `channelId` (Required), `gifId` (Required), `idempotencyKey` (Optional)
 
 ## Insights
 

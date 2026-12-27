@@ -91,28 +91,28 @@ Delete Reddit posts
 
 - Scope: `reddit:write`
 - REST: `POST /api/v1/reddit/posts/delete`
-- Params: `channelId` (Required), `postIds` (Required)
+- Params: `channelId` (Required), `postIds` (Required), `idempotencyKey` (Optional)
 ### `reddit_posts_sticky`
 
 Sticky a Reddit post
 
 - Scope: `reddit:write`
 - REST: `POST /api/v1/reddit/posts/sticky`
-- Params: `channelId` (Required), `postId` (Required), `isSticky` (Required), `slot` (Optional)
+- Params: `channelId` (Required), `postId` (Required), `isSticky` (Required), `slot` (Optional), `idempotencyKey` (Optional)
 ### `reddit_posts_update`
 
 Update a Reddit post
 
 - Scope: `reddit:write`
 - REST: `POST /api/v1/reddit/posts/update`
-- Params: `channelId` (Required), `postId` (Required), `text` (Required)
+- Params: `channelId` (Required), `postId` (Required), `text` (Required), `idempotencyKey` (Optional)
 ### `reddit_posts_vote`
 
 Vote on a Reddit post
 
 - Scope: `reddit:write`
 - REST: `POST /api/v1/reddit/posts/vote`
-- Params: `channelId` (Required), `postId` (Required), `type` (Required)
+- Params: `channelId` (Required), `postId` (Required), `type` (Required), `idempotencyKey` (Optional)
 
 ## Comments
 
@@ -122,32 +122,32 @@ Create a Reddit comment
 
 - Scope: `reddit:write`
 - REST: `POST /api/v1/reddit/posts/comments/create`
-- Params: `channelId` (Required), `externalCommentId` (Optional), `externalPostId` (Optional), `messageData` (Required)
+- Params: `channelId` (Required), `externalCommentId` (Optional), `externalPostId` (Optional), `messageData` (Required), `idempotencyKey` (Optional)
 ### `reddit_posts_comments_delete`
 
 Delete a Reddit comment
 
 - Scope: `reddit:write`
 - REST: `POST /api/v1/reddit/posts/comments/delete`
-- Params: `channelId` (Required), `commentId` (Optional)
+- Params: `channelId` (Required), `commentId` (Required), `idempotencyKey` (Optional)
 ### `reddit_posts_comments_update`
 
 Update a Reddit comment
 
 - Scope: `reddit:write`
 - REST: `POST /api/v1/reddit/posts/comments/update`
-- Params: `channelId` (Required), `commentId` (Optional), `text` (Optional)
+- Params: `channelId` (Required), `commentId` (Required), `text` (Optional), `idempotencyKey` (Optional)
 ### `reddit_posts_comments_vote`
 
 Vote on a Reddit comment
 
 - Scope: `reddit:write`
 - REST: `POST /api/v1/reddit/posts/comments/vote`
-- Params: `channelId` (Required), `commentId` (Required), `direction` (Required)
+- Params: `channelId` (Required), `commentId` (Required), `direction` (Required), `idempotencyKey` (Optional)
 ### `reddit_posts_comments_reply`
 
 Reply to a Reddit comment
 
 - Scope: `reddit:write`
 - REST: `POST /api/v1/reddit/posts/comments/reply`
-- Params: `channelId` (Required), `commentId` (Required), `text` (Required)
+- Params: `channelId` (Required), `commentId` (Required), `text` (Required), `idempotencyKey` (Optional)

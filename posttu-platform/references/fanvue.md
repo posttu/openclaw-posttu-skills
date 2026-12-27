@@ -60,35 +60,35 @@ Block a Fanvue user
 
 - Scope: `fanvue:write`
 - REST: `POST /api/v1/fanvue/fans/block`
-- Params: `channelId` (Required), `userId` (Required)
+- Params: `channelId` (Required), `userId` (Required), `idempotencyKey` (Optional)
 ### `fanvue_fans_unblock`
 
 Unblock a Fanvue user
 
 - Scope: `fanvue:write`
 - REST: `POST /api/v1/fanvue/fans/unblock`
-- Params: `channelId` (Required), `userId` (Required)
+- Params: `channelId` (Required), `userId` (Required), `idempotencyKey` (Optional)
 ### `fanvue_fans_mute`
 
 Mute a Fanvue user
 
 - Scope: `fanvue:write`
 - REST: `POST /api/v1/fanvue/fans/mute`
-- Params: `channelId` (Required), `userId` (Required)
+- Params: `channelId` (Required), `userId` (Required), `idempotencyKey` (Optional)
 ### `fanvue_fans_unmute`
 
 Unmute a Fanvue user
 
 - Scope: `fanvue:write`
 - REST: `POST /api/v1/fanvue/fans/unmute`
-- Params: `channelId` (Required), `userId` (Required)
+- Params: `channelId` (Required), `userId` (Required), `idempotencyKey` (Optional)
 ### `fanvue_subscriptions_price`
 
 Update the Fanvue subscription price
 
 - Scope: `fanvue:write`
 - REST: `POST /api/v1/fanvue/subscriptions/price`
-- Params: `channelId` (Required)
+- Params: `channelId` (Required), `idempotencyKey` (Optional)
 ### `fanvue_conversations_unread_count`
 
 Get unread Fanvue counts
@@ -150,21 +150,21 @@ Create a Fanvue post
 
 - Scope: `fanvue:write`
 - REST: `POST /api/v1/fanvue/posts/create`
-- Params: `channelId` (Required), `text` (Optional), `mediaUuids` (Optional), `audience` (Required), `price` (Optional), `publishAt` (Optional)
+- Params: `channelId` (Required), `text` (Optional), `mediaUuids` (Optional), `audience` (Required), `price` (Optional), `publishAt` (Optional), `idempotencyKey` (Optional)
 ### `fanvue_posts_comments_create`
 
 Comment on a Fanvue post
 
 - Scope: `fanvue:write`
 - REST: `POST /api/v1/fanvue/posts/comments/create`
-- Params: `channelId` (Required), `postUuid` (Required), `text` (Required)
+- Params: `channelId` (Required), `postUuid` (Required), `text` (Required), `idempotencyKey` (Optional)
 ### `fanvue_posts_comments_delete`
 
 Delete a Fanvue post comment
 
 - Scope: `fanvue:write`
 - REST: `POST /api/v1/fanvue/posts/comments/delete`
-- Params: `channelId` (Required), `postId` (Required), `externalCommentId` (Required)
+- Params: `channelId` (Required), `postId` (Required), `externalCommentId` (Required), `idempotencyKey` (Optional)
 ### `fanvue_posts_list`
 
 List Fanvue posts
@@ -185,35 +185,35 @@ Posts delete
 
 - Scope: `fanvue:write`
 - REST: `POST /api/v1/fanvue/posts/delete`
-- Params: `channelId` (Required), `uuid` (Required)
+- Params: `channelId` (Required), `uuid` (Required), `idempotencyKey` (Optional)
 ### `fanvue_posts_update`
 
 Posts update
 
 - Scope: `fanvue:write`
 - REST: `POST /api/v1/fanvue/posts/update`
-- Params: `channelId` (Required), `uuid` (Required)
+- Params: `channelId` (Required), `uuid` (Required), `idempotencyKey` (Optional)
 ### `fanvue_posts_pin`
 
 Posts pin
 
 - Scope: `fanvue:write`
 - REST: `POST /api/v1/fanvue/posts/pin`
-- Params: `channelId` (Required), `uuid` (Required)
+- Params: `channelId` (Required), `uuid` (Required), `idempotencyKey` (Optional)
 ### `fanvue_posts_unpin`
 
 Posts unpin
 
 - Scope: `fanvue:write`
 - REST: `POST /api/v1/fanvue/posts/unpin`
-- Params: `channelId` (Required), `uuid` (Required)
+- Params: `channelId` (Required), `uuid` (Required), `idempotencyKey` (Optional)
 ### `fanvue_posts_repost`
 
 Posts repost
 
 - Scope: `fanvue:write`
 - REST: `POST /api/v1/fanvue/posts/repost`
-- Params: `channelId` (Required), `uuid` (Required)
+- Params: `channelId` (Required), `uuid` (Required), `idempotencyKey` (Optional)
 ### `fanvue_posts_comments`
 
 Posts comments
@@ -247,7 +247,7 @@ List Fanvue chats
 - Params: `channelId` (Required), `page` (Optional), `size` (Optional)
 ### `fanvue_conversations_messages`
 
-List Fanvue chat messages
+List Fanvue chat messages. POST may mark the conversation as read. Use GET on this path to preserve unread state.
 
 - Scope: `fanvue:read`
 - REST: `POST /api/v1/fanvue/conversations/messages`
@@ -258,28 +258,28 @@ Send a Fanvue direct message
 
 - Scope: `fanvue:write`
 - REST: `POST /api/v1/fanvue/conversations/message/send`
-- Params: `channelId` (Required), `chatId` (Required), `messageData` (Required)
+- Params: `channelId` (Required), `chatId` (Required), `messageData` (Required), `idempotencyKey` (Optional)
 ### `fanvue_conversations_read`
 
 Mark a Fanvue chat as read
 
 - Scope: `fanvue:write`
 - REST: `POST /api/v1/fanvue/conversations/read`
-- Params: `channelId` (Required), `userId` (Required)
+- Params: `channelId` (Required), `userId` (Required), `idempotencyKey` (Optional)
 ### `fanvue_conversations_unread`
 
 Mark a Fanvue chat as unread
 
 - Scope: `fanvue:write`
 - REST: `POST /api/v1/fanvue/conversations/unread`
-- Params: `channelId` (Required), `userId` (Required)
+- Params: `channelId` (Required), `userId` (Required), `idempotencyKey` (Optional)
 ### `fanvue_conversations_create`
 
 Create a Fanvue chat
 
 - Scope: `fanvue:write`
 - REST: `POST /api/v1/fanvue/conversations/create`
-- Params: `channelId` (Required)
+- Params: `channelId` (Required), `idempotencyKey` (Optional)
 ### `fanvue_conversations_get`
 
 Get a Fanvue chat
@@ -300,7 +300,7 @@ Delete a Fanvue chat message
 
 - Scope: `fanvue:write`
 - REST: `POST /api/v1/fanvue/conversations/message/delete`
-- Params: `channelId` (Required), `userUuid` (Required), `messageUuid` (Required)
+- Params: `channelId` (Required), `userUuid` (Required), `messageUuid` (Required), `idempotencyKey` (Optional)
 ### `fanvue_conversations_messages_batch`
 
 Batch-fetch Fanvue chat messages
@@ -335,7 +335,7 @@ Send a Fanvue typing indicator
 
 - Scope: `fanvue:write`
 - REST: `POST /api/v1/fanvue/conversations/typing`
-- Params: `channelId` (Required), `userUuid` (Required)
+- Params: `channelId` (Required), `userUuid` (Required), `idempotencyKey` (Optional)
 ### `fanvue_broadcasts_list`
 
 List Fanvue mass messages
@@ -349,14 +349,14 @@ Update a Fanvue mass message
 
 - Scope: `fanvue:write`
 - REST: `POST /api/v1/fanvue/broadcasts/update`
-- Params: `channelId` (Required), `messageUuid` (Required)
+- Params: `channelId` (Required), `messageUuid` (Required), `idempotencyKey` (Optional)
 ### `fanvue_broadcasts_delete`
 
 Delete a Fanvue mass message
 
 - Scope: `fanvue:write`
 - REST: `POST /api/v1/fanvue/broadcasts/delete`
-- Params: `channelId` (Required), `messageUuid` (Required)
+- Params: `channelId` (Required), `messageUuid` (Required), `idempotencyKey` (Optional)
 
 ## Insights
 
@@ -453,7 +453,7 @@ Tools template create
 
 - Scope: `fanvue:write`
 - REST: `POST /api/v1/fanvue/templates/create`
-- Params: `channelId` (Required)
+- Params: `channelId` (Required), `idempotencyKey` (Optional)
 ### `fanvue_templates_get`
 
 Tools template get
@@ -474,7 +474,7 @@ Tools template delete
 
 - Scope: `fanvue:write`
 - REST: `POST /api/v1/fanvue/templates/delete`
-- Params: `channelId` (Required), `templateUuid` (Required)
+- Params: `channelId` (Required), `templateUuid` (Required), `idempotencyKey` (Optional)
 ### `fanvue_templates_folders`
 
 Tools template folders
@@ -495,21 +495,21 @@ Tools automations upsert
 
 - Scope: `fanvue:write`
 - REST: `POST /api/v1/fanvue/automations/upsert`
-- Params: `channelId` (Required), `trigger` (Required)
+- Params: `channelId` (Required), `trigger` (Required), `idempotencyKey` (Optional)
 ### `fanvue_automations_delete`
 
 Tools automations delete
 
 - Scope: `fanvue:write`
 - REST: `POST /api/v1/fanvue/automations/delete`
-- Params: `channelId` (Required), `trigger` (Required)
+- Params: `channelId` (Required), `trigger` (Required), `idempotencyKey` (Optional)
 ### `fanvue_lists_create`
 
 Tools lists create
 
 - Scope: `fanvue:write`
 - REST: `POST /api/v1/fanvue/lists/create`
-- Params: `channelId` (Required)
+- Params: `channelId` (Required), `idempotencyKey` (Optional)
 ### `fanvue_lists`
 
 Tools lists
@@ -523,14 +523,14 @@ Tools lists update
 
 - Scope: `fanvue:write`
 - REST: `POST /api/v1/fanvue/lists/update`
-- Params: `channelId` (Required), `uuid` (Required)
+- Params: `channelId` (Required), `uuid` (Required), `idempotencyKey` (Optional)
 ### `fanvue_lists_delete`
 
 Tools lists delete
 
 - Scope: `fanvue:write`
 - REST: `POST /api/v1/fanvue/lists/delete`
-- Params: `channelId` (Required), `uuid` (Required)
+- Params: `channelId` (Required), `uuid` (Required), `idempotencyKey` (Optional)
 ### `fanvue_lists_members`
 
 Tools lists members
@@ -544,14 +544,14 @@ Tools lists members add
 
 - Scope: `fanvue:write`
 - REST: `POST /api/v1/fanvue/lists/members/add`
-- Params: `channelId` (Required), `uuid` (Required)
+- Params: `channelId` (Required), `uuid` (Required), `idempotencyKey` (Optional)
 ### `fanvue_lists_members_remove`
 
 Tools lists members remove
 
 - Scope: `fanvue:write`
 - REST: `POST /api/v1/fanvue/lists/members/remove`
-- Params: `channelId` (Required), `uuid` (Required), `userUuid` (Required)
+- Params: `channelId` (Required), `uuid` (Required), `userUuid` (Required), `idempotencyKey` (Optional)
 ### `fanvue_lists_smart`
 
 Tools smart lists
@@ -582,14 +582,14 @@ Media delete
 
 - Scope: `fanvue:write`
 - REST: `POST /api/v1/fanvue/media/delete`
-- Params: `channelId` (Required), `uuid` (Required)
+- Params: `channelId` (Required), `uuid` (Required), `idempotencyKey` (Optional)
 ### `fanvue_media_update`
 
 Media update
 
 - Scope: `fanvue:write`
 - REST: `POST /api/v1/fanvue/media/update`
-- Params: `channelId` (Required), `uuid` (Required)
+- Params: `channelId` (Required), `uuid` (Required), `idempotencyKey` (Optional)
 ### `fanvue_media_entitled`
 
 Media entitled
@@ -603,21 +603,21 @@ Media grant
 
 - Scope: `fanvue:write`
 - REST: `POST /api/v1/fanvue/media/grant`
-- Params: `channelId` (Required), `uuid` (Required)
+- Params: `channelId` (Required), `uuid` (Required), `idempotencyKey` (Optional)
 ### `fanvue_media_upload_sessions_create`
 
 Media upload session create
 
 - Scope: `fanvue:write`
 - REST: `POST /api/v1/fanvue/media/upload-sessions/create`
-- Params: `channelId` (Required), `creatorUserUuid` (Required)
+- Params: `channelId` (Required), `creatorUserUuid` (Required), `idempotencyKey` (Optional)
 ### `fanvue_media_upload_sessions_complete`
 
 Media upload session complete
 
 - Scope: `fanvue:write`
 - REST: `POST /api/v1/fanvue/media/upload-sessions/complete`
-- Params: `channelId` (Required), `creatorUserUuid` (Required), `uploadId` (Required)
+- Params: `channelId` (Required), `creatorUserUuid` (Required), `uploadId` (Required), `idempotencyKey` (Optional)
 ### `fanvue_media_upload_sessions_part_url`
 
 Media upload session part url
@@ -631,7 +631,7 @@ Media links create
 
 - Scope: `fanvue:write`
 - REST: `POST /api/v1/fanvue/media/links/create`
-- Params: `channelId` (Required)
+- Params: `channelId` (Required), `idempotencyKey` (Optional)
 ### `fanvue_media_links`
 
 Media links
@@ -645,7 +645,7 @@ Media links delete
 
 - Scope: `fanvue:write`
 - REST: `POST /api/v1/fanvue/media/links/delete`
-- Params: `channelId` (Required), `uuid` (Required)
+- Params: `channelId` (Required), `uuid` (Required), `idempotencyKey` (Optional)
 ### `fanvue_media_links_purchase_status`
 
 Media links purchase status
@@ -665,11 +665,11 @@ List Fanvue vault folders
 - Params: `channelId` (Required), `page` (Optional), `size` (Optional), `mediaName` (Optional)
 ### `fanvue_vault_media`
 
-List Fanvue vault folder media
+List Fanvue vault folder media. Send channelId and a nonempty folder name in the name field of the JSON body. Keep private folder names out of URLs.
 
 - Scope: `fanvue:read`
 - REST: `POST /api/v1/fanvue/vault/media`
-- Params: `channelId` (Required)
+- Params: `channelId` (Required), `page` (Optional), `size` (Optional), `mediaType` (Optional), `name` (Required), `startDate` (Optional), `endDate` (Optional), `variants` (Optional), `sort` (Optional), `order` (Optional)
 ### `fanvue_vault_media_bulk`
 
 Bulk-fetch Fanvue vault media
@@ -683,7 +683,7 @@ Create a Fanvue vault folder
 
 - Scope: `fanvue:write`
 - REST: `POST /api/v1/fanvue/vault/folders/create`
-- Params: `channelId` (Required), `name` (Required)
+- Params: `channelId` (Required), `name` (Required), `idempotencyKey` (Optional)
 ### `fanvue_vault_folders_get`
 
 Vault folder get
@@ -697,35 +697,35 @@ Vault folder rename
 
 - Scope: `fanvue:write`
 - REST: `POST /api/v1/fanvue/vault/folders/rename`
-- Params: `channelId` (Required), `folderName` (Required)
+- Params: `channelId` (Required), `folderName` (Required), `idempotencyKey` (Optional)
 ### `fanvue_vault_folders_delete`
 
 Vault folder delete
 
 - Scope: `fanvue:write`
 - REST: `POST /api/v1/fanvue/vault/folders/delete`
-- Params: `channelId` (Required), `folderName` (Required)
+- Params: `channelId` (Required), `folderName` (Required), `idempotencyKey` (Optional)
 ### `fanvue_vault_folders_media_attach`
 
 Vault folder media attach
 
 - Scope: `fanvue:write`
 - REST: `POST /api/v1/fanvue/vault/folders/media/attach`
-- Params: `channelId` (Required), `folderName` (Required)
+- Params: `channelId` (Required), `folderName` (Required), `idempotencyKey` (Optional)
 ### `fanvue_vault_folders_media_detach`
 
 Vault folder media detach
 
 - Scope: `fanvue:write`
 - REST: `POST /api/v1/fanvue/vault/folders/media/detach`
-- Params: `channelId` (Required), `folderName` (Required), `mediaUuid` (Required)
+- Params: `channelId` (Required), `folderName` (Required), `mediaUuid` (Required), `idempotencyKey` (Optional)
 ### `fanvue_vault_folders_media_update`
 
 Vault folder media update
 
 - Scope: `fanvue:write`
 - REST: `POST /api/v1/fanvue/vault/folders/media/update`
-- Params: `channelId` (Required), `folderName` (Required), `mediaUuid` (Required)
+- Params: `channelId` (Required), `folderName` (Required), `mediaUuid` (Required), `idempotencyKey` (Optional)
 
 ## Collections
 
@@ -742,18 +742,18 @@ Collections create
 
 - Scope: `fanvue:write`
 - REST: `POST /api/v1/fanvue/collections/create`
-- Params: `channelId` (Required)
+- Params: `channelId` (Required), `idempotencyKey` (Optional)
 ### `fanvue_collections_rename`
 
 Collections rename
 
 - Scope: `fanvue:write`
 - REST: `POST /api/v1/fanvue/collections/rename`
-- Params: `channelId` (Required), `uuid` (Required)
+- Params: `channelId` (Required), `uuid` (Required), `idempotencyKey` (Optional)
 ### `fanvue_collections_delete`
 
 Collections delete
 
 - Scope: `fanvue:write`
 - REST: `POST /api/v1/fanvue/collections/delete`
-- Params: `channelId` (Required), `uuid` (Required)
+- Params: `channelId` (Required), `uuid` (Required), `idempotencyKey` (Optional)

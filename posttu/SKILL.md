@@ -1,15 +1,15 @@
 ---
 name: posttu
-description: "Unified social media API, scheduler, unified inbox, social listening, and workflow automation skill for Posttu (712 MCP tools & @posttu/sdk across 18+ channels including OnlyFans, Fansly, Fanvue, X, Instagram, TikTok, LinkedIn, and YouTube). Use this skill when the user wants to: (1) List connected channels, finalize media, or draft, schedule, update, delete, bulk-upload, approve, or reject social media posts, (2) View calendar schedules or manage and attach custom workspace tags, (3) Inspect, read, pin, prioritize, archive, moderate, or reply to direct messages, Mass DMs, comments, and mentions in the unified inbox or track social listening keywords and sentiment, (4) Create, configure, publish, activate, test, or monitor automation workflows and integration pieces."
+description: "Unified social media API, scheduler, unified inbox, social listening, and workflow automation skill for Posttu (717 MCP tools & @posttu/sdk across 18+ channels including OnlyFans, Fansly, Fanvue, X, Instagram, TikTok, LinkedIn, and YouTube). Use this skill when the user wants to: (1) List connected channels, finalize media, or draft, schedule, update, delete, bulk-upload, approve, or reject social media posts, (2) View calendar schedules or manage and attach custom workspace tags, (3) Inspect, read, pin, prioritize, archive, moderate, or reply to direct messages, Mass DMs, comments, and mentions in the unified inbox or track social listening keywords and sentiment, (4) Create, configure, publish, activate, test, or monitor automation workflows and integration pieces."
 ---
 
 # Posttu Workspace Unified Skill
 
-This central gateway teaches the agent how to operate the Posttu **social media API** workspace across **18+ platforms** via **712 MCP tools** (`https://posttu.com/api/v1/mcp`, supporting MCP `2026-07-28` and `2025-11-25` Streamable HTTP), direct **HTTP REST API endpoints** (`https://posttu.com/api/v1/*`), and the first-party **TypeScript SDK (`@posttu/sdk`)** and CLI (`@posttu/cli`). Full docs: [docs.posttu.com](https://docs.posttu.com/mcp-server).
+This central gateway teaches the agent how to operate the Posttu **social media API** workspace across **18+ platforms** via **717 MCP tools** (`https://posttu.com/api/v1/mcp`, supporting MCP `2026-07-28` and `2025-11-25` Streamable HTTP), direct **HTTP REST API endpoints** (`https://posttu.com/api/v1/*`), and the first-party **TypeScript SDK (`@posttu/sdk`)** and CLI (`@posttu/cli`). Full docs: [docs.posttu.com](https://docs.posttu.com/mcp-server).
 
 ## Verify publication before sending again
 
-Confirm the intended channels, timing and any paid action first. Send a stable `idempotencyKey` with MCP `create_post`, `send_message` or `bulk_upload_posts`. For REST, send the `Idempotency-Key` header with `POST /api/v1/posts/create`, `POST /api/v1/inbox/send-message` or `POST /api/v1/posts/bulk`. Keep the same key and payload across transport retries. MCP defaults to the same receipt for identical inputs for 24 hours. Use a new key only for a separately authorized send. Set `postDetails.base.publishDeadline` to an ISO timestamp after the first attempt when timing matters.
+Confirm the intended channels, timing and any paid action first. Send a stable `idempotencyKey` with MCP `create_post`, `send_message` or `bulk_upload_posts`. For REST, send the `Idempotency-Key` header with `POST /api/v1/posts/create`, `POST /api/v1/inbox/send-message` or `POST /api/v1/posts/bulk`. Keep the same key and payload across transport retries. These three MCP tools default to the same receipt for identical inputs for 24 hours. MCP `send_comment` and all connected platform writes accept an optional `idempotencyKey` with no default. In REST, supply `Idempotency-Key` on `POST /api/v1/inbox/send-comment` or the platform write route. Reads do not need a key. Use a new key only for a separately authorized send. Set `postDetails.base.publishDeadline` to an ISO timestamp after the first attempt when timing matters.
 
 Save every receipt ID. Acceptance confirms the request only. With `posts:read`, call `get_post` and match the ID in `data.posts`, or use `list_posts` with `ids` for up to 100 IDs. Inspect each destination and reply. Only `publishing.phase = published` confirms publication. Report the safe reason, `nextAttemptAt` and `nextAction`. A retry can have legacy `postStatus = SCHEDULED`. Use `phase = delayed` to find retries and delays. For changes, use `updatedSince` with the returned cursor. Bound polling with `checkAfter` and a deadline. Never promise a follow-up unless it can run.
 
@@ -54,3 +54,7 @@ For **public, unauthenticated** profile, post, video, comment, or search scrapin
 ### 8. Workspace webhook subscriptions (7 tools)
 
 Read [webhooks.md](references/webhooks.md) for event discovery, private samples, HTTPS receivers, pausing, resuming and removal. Confirm the destination and event selection before forwarding workspace data.
+
+## TikTok music
+
+Use `tiktok_music_search` or `tiktok_music_trending` with a connected channel and `tiktok:read`. Use a returned `clips[].clipId` string in `other.TIKTOK.music` with mode `track`. For photos, mode `auto` lets TikTok choose. For manual completion set `isDirectPost` to false and clear music. [Examples](https://docs.posttu.com/api-reference/tiktok/overview).

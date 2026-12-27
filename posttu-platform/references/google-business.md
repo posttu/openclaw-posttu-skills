@@ -38,7 +38,7 @@ Subscribe to Google Business notifications. Enables Google Business Profile push
 
 - Scope: `google-business:write`
 - REST: `POST /api/v1/google-business/notifications/subscribe`
-- Params: `channelId` (Required), `accountName` (Optional)
+- Params: `channelId` (Required), `accountName` (Optional), `idempotencyKey` (Optional)
 
 ## Analytics
 
@@ -65,7 +65,7 @@ List Google Business media. Lists the media items of a Google Business location,
 
 - Scope: `google-business:read`
 - REST: `POST /api/v1/google-business/media/list`
-- Params: `channelId` (Required), `locationName` (Required), `pageSize` (Optional)
+- Params: `channelId` (Required), `locationName` (Required), `pageSize` (Optional), `pageToken` (Optional)
 
 ## Posts
 
@@ -82,7 +82,7 @@ Delete Google Business posts. Deletes one or more Google Business local posts by
 
 - Scope: `google-business:write`
 - REST: `POST /api/v1/google-business/posts/delete`
-- Params: `channelId` (Required), `posts` (Required)
+- Params: `channelId` (Required), `posts` (Required), `idempotencyKey` (Optional)
 
 ## Comments
 
@@ -92,14 +92,14 @@ Reply to a Google Business review. Creates a reply to a Google Business review b
 
 - Scope: `google-business:write`
 - REST: `POST /api/v1/google-business/posts/comments/create`
-- Params: `channelId` (Required), `externalReviewId` (Required), `externalCommentId` (Optional), `messageData` (Required)
+- Params: `channelId` (Required), `externalReviewId` (Required), `externalCommentId` (Optional), `messageData` (Required), `idempotencyKey` (Optional)
 ### `google_business_posts_comments_delete`
 
 Delete a Google Business review reply. Deletes the reply to a Google Business review by item ID.
 
 - Scope: `google-business:write`
 - REST: `POST /api/v1/google-business/posts/comments/delete`
-- Params: `channelId` (Required), `externalReviewId` (Required), `externalCommentId` (Optional)
+- Params: `channelId` (Required), `externalReviewId` (Required), `externalCommentId` (Optional), `idempotencyKey` (Optional)
 ### `google_business_posts_comments_list`
 
 List Google Business reviews. Lists reviews for a Google Business location, paginated by page token.

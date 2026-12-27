@@ -66,7 +66,7 @@ List OnlyFans chats saved for later. Returns the chat queue saved for later. The
 - Params: `channelId` (Required), `limit` (Optional)
 ### `onlyfans_posts_get`
 
-Get an OnlyFans post. Retrieves a single OnlyFans post by ID, including media, pricing and stats.
+Get an OnlyFans post. Returns post fields at the top level. The v1 success flag takes precedence over a provider field of the same name. Other fields, including status and data, belong to the post.
 
 - Scope: `onlyfans:read`
 - REST: `POST /api/v1/onlyfans/posts/get`
@@ -77,14 +77,14 @@ Update an OnlyFans post. Updates the text, pricing, scheduling or media of an ex
 
 - Scope: `onlyfans:write`
 - REST: `POST /api/v1/onlyfans/posts/update`
-- Params: `channelId` (Required), `id` (Required), `data` (Required)
+- Params: `channelId` (Required), `id` (Required), `data` (Required), `idempotencyKey` (Optional)
 ### `onlyfans_posts_delete`
 
 Delete an OnlyFans post. Deletes an existing OnlyFans post by ID.
 
 - Scope: `onlyfans:write`
 - REST: `POST /api/v1/onlyfans/posts/delete`
-- Params: `channelId` (Required), `id` (Required)
+- Params: `channelId` (Required), `id` (Required), `idempotencyKey` (Optional)
 
 ## Media
 
@@ -148,7 +148,7 @@ Send an OnlyFans direct message. Sends a direct message (optionally PPV with pri
 
 - Scope: `onlyfans:write`
 - REST: `POST /api/v1/onlyfans/conversations/message/send`
-- Params: `channelId` (Required), `platform` (Required), `messageData` (Required), `chatId` (Required), `recipientId` (Optional), `skipFollowUpCancellation` (Optional)
+- Params: `channelId` (Required), `platform` (Required), `messageData` (Required), `chatId` (Required), `recipientId` (Optional), `skipFollowUpCancellation` (Optional), `idempotencyKey` (Optional)
 ### `onlyfans_conversations_message_stats`
 
 Get OnlyFans message statistics. Returns delivery, view, purchase count/revenue, and reaction statistics for an OnlyFans message by its queue ID.
@@ -179,14 +179,14 @@ Add a fan to an OnlyFans list. Adds a fan to one of the creator's custom lists.
 
 - Scope: `onlyfans:write`
 - REST: `POST /api/v1/onlyfans/lists/members/add`
-- Params: `channelId` (Required), `userId` (Required), `listId` (Required)
+- Params: `channelId` (Required), `userId` (Required), `listId` (Required), `idempotencyKey` (Optional)
 ### `onlyfans_lists_members_remove`
 
 Remove a fan from an OnlyFans list. Removes a fan from one of the creator's custom lists.
 
 - Scope: `onlyfans:write`
 - REST: `POST /api/v1/onlyfans/lists/members/remove`
-- Params: `channelId` (Required), `userId` (Required), `listId` (Required)
+- Params: `channelId` (Required), `userId` (Required), `listId` (Required), `idempotencyKey` (Optional)
 
 ## Fans
 
@@ -196,7 +196,7 @@ Update an OnlyFans fan record. Updates the CRM display name or private notice at
 
 - Scope: `onlyfans:write`
 - REST: `POST /api/v1/onlyfans/fans/update`
-- Params: `channelId` (Required), `id` (Required), `displayName` (Optional), `notice` (Optional)
+- Params: `channelId` (Required), `id` (Required), `displayName` (Optional), `notice` (Optional), `idempotencyKey` (Optional)
 ### `onlyfans_fans_blocked`
 
 List blocked OnlyFans fans. Lists fans who have blocked the creator, with pagination.

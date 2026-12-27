@@ -32,56 +32,56 @@ Create a Fansly tip goal. Creates a new tip goal for the channel.
 
 - Scope: `fansly:write`
 - REST: `POST /api/v1/fansly/tip-goals/create`
-- Params: `channelId` (Required), `label` (Required), `goalAmount` (Required), `description` (Optional), `hideAmounts` (Optional), `currentAmount` (Optional), `status` (Optional)
+- Params: `channelId` (Required), `label` (Required), `goalAmount` (Required), `description` (Optional), `hideAmounts` (Optional), `currentAmount` (Optional), `status` (Optional), `idempotencyKey` (Optional)
 ### `fansly_fans_block`
 
 Block a Fansly user. Blocks a Fansly user for the channel.
 
 - Scope: `fansly:write`
 - REST: `POST /api/v1/fansly/fans/block`
-- Params: `channelId` (Required), `userId` (Required), `username` (Optional)
+- Params: `channelId` (Required), `userId` (Required), `username` (Optional), `idempotencyKey` (Optional)
 ### `fansly_fans_unblock`
 
 Unblock a Fansly user. Removes a block for a Fansly user.
 
 - Scope: `fansly:write`
 - REST: `POST /api/v1/fansly/fans/unblock`
-- Params: `channelId` (Required), `userId` (Required), `username` (Optional)
+- Params: `channelId` (Required), `userId` (Required), `username` (Optional), `idempotencyKey` (Optional)
 ### `fansly_fans_mute`
 
 Mute a Fansly user. Mutes a Fansly user for the channel.
 
 - Scope: `fansly:write`
 - REST: `POST /api/v1/fansly/fans/mute`
-- Params: `channelId` (Required), `userId` (Required), `username` (Optional)
+- Params: `channelId` (Required), `userId` (Required), `username` (Optional), `idempotencyKey` (Optional)
 ### `fansly_fans_unmute`
 
 Unmute a Fansly user. Removes a mute for a Fansly user.
 
 - Scope: `fansly:write`
 - REST: `POST /api/v1/fansly/fans/unmute`
-- Params: `channelId` (Required), `userId` (Required), `username` (Optional)
+- Params: `channelId` (Required), `userId` (Required), `username` (Optional), `idempotencyKey` (Optional)
 ### `fansly_fans_vip`
 
 Mark a Fansly user as VIP. Marks a Fansly user as VIP for the channel.
 
 - Scope: `fansly:write`
 - REST: `POST /api/v1/fansly/fans/vip`
-- Params: `channelId` (Required), `userId` (Required), `username` (Optional)
+- Params: `channelId` (Required), `userId` (Required), `username` (Optional), `idempotencyKey` (Optional)
 ### `fansly_fans_unvip`
 
 Remove VIP from a Fansly user. Removes the VIP mark from a Fansly user.
 
 - Scope: `fansly:write`
 - REST: `POST /api/v1/fansly/fans/unvip`
-- Params: `channelId` (Required), `userId` (Required), `username` (Optional)
+- Params: `channelId` (Required), `userId` (Required), `username` (Optional), `idempotencyKey` (Optional)
 ### `fansly_fans_report`
 
 Report a Fansly user. Reports a Fansly user with a message and reason.
 
 - Scope: `fansly:write`
 - REST: `POST /api/v1/fansly/fans/report`
-- Params: `channelId` (Required), `userId` (Required), `message` (Required), `reason` (Required), `postId` (Optional)
+- Params: `channelId` (Required), `userId` (Required), `message` (Required), `reason` (Required), `postId` (Optional), `idempotencyKey` (Optional)
 ### `fansly_followers`
 
 List Fansly followers. Lists the creator's Fansly followers.
@@ -98,7 +98,7 @@ Delete a Fansly post. Deletes a Fansly post and marks it deleted in the workspac
 
 - Scope: `fansly:write`
 - REST: `POST /api/v1/fansly/posts/delete`
-- Params: `channelId` (Required), `postId` (Required)
+- Params: `channelId` (Required), `postId` (Required), `idempotencyKey` (Optional)
 ### `fansly_posts_list`
 
 List Fansly posts. Lists the channel's posts with normalized text, media URLs and engagement stats. Pass nextCursor as cursor until the page is empty or nextCursor is null.
@@ -112,35 +112,35 @@ Create a Fansly post comment. Creates a comment or reply on a Fansly post with o
 
 - Scope: `fansly:write`
 - REST: `POST /api/v1/fansly/posts/comments/create`
-- Params: `channelId` (Required), `externalCommentId` (Optional), `externalPostId` (Optional), `messageData` (Required), `whitelist` (Optional)
+- Params: `channelId` (Required), `externalCommentId` (Optional), `externalPostId` (Optional), `messageData` (Required), `whitelist` (Optional), `idempotencyKey` (Optional)
 ### `fansly_posts_comments_delete`
 
 Delete a Fansly post comment. Deletes a comment on a Fansly post.
 
 - Scope: `fansly:write`
 - REST: `POST /api/v1/fansly/posts/comments/delete`
-- Params: `channelId` (Required), `externalCommentId` (Required), `externalPostId` (Optional)
+- Params: `channelId` (Required), `externalCommentId` (Required), `externalPostId` (Optional), `idempotencyKey` (Optional)
 ### `fansly_posts_edit`
 
 Edit a Fansly post. Edits an existing Fansly post. Requires the post id; every other field is optional.
 
 - Scope: `fansly:write`
 - REST: `POST /api/v1/fansly/posts/edit`
-- Params: `channelId` (Required), `id` (Required), `content` (Optional), `wallIds` (Optional), `pinWallIds` (Optional), `attachments` (Optional), `scheduledFor` (Optional), `expiresAt` (Optional), `fypFlags` (Optional), `inReplyTo` (Optional), `quotedPostId` (Optional), `pinned` (Optional), `postReplyPermissionFlags` (Optional), `price` (Optional)
+- Params: `channelId` (Required), `id` (Required), `content` (Optional), `wallIds` (Optional), `pinWallIds` (Optional), `attachments` (Optional), `scheduledFor` (Optional), `expiresAt` (Optional), `fypFlags` (Optional), `inReplyTo` (Optional), `quotedPostId` (Optional), `pinned` (Optional), `postReplyPermissionFlags` (Optional), `price` (Optional), `idempotencyKey` (Optional)
 ### `fansly_posts_reply_create`
 
 Create a Fansly post reply. Creates a reply on a Fansly post. `inReplyTo` is the id of the post being replied to.
 
 - Scope: `fansly:write`
 - REST: `POST /api/v1/fansly/posts/reply/create`
-- Params: `channelId` (Required), `id` (Optional), `content` (Optional), `wallIds` (Optional), `pinWallIds` (Optional), `attachments` (Optional), `scheduledFor` (Optional), `expiresAt` (Optional), `fypFlags` (Optional), `inReplyTo` (Required), `quotedPostId` (Optional), `pinned` (Optional), `postReplyPermissionFlags` (Optional), `price` (Optional)
+- Params: `channelId` (Required), `id` (Optional), `content` (Optional), `wallIds` (Optional), `pinWallIds` (Optional), `attachments` (Optional), `scheduledFor` (Optional), `expiresAt` (Optional), `fypFlags` (Optional), `inReplyTo` (Required), `quotedPostId` (Optional), `pinned` (Optional), `postReplyPermissionFlags` (Optional), `price` (Optional), `idempotencyKey` (Optional)
 ### `fansly_posts_schedule`
 
 Schedule a Fansly post. Schedules a Fansly post. `scheduledFor` is a unix timestamp in seconds.
 
 - Scope: `fansly:write`
 - REST: `POST /api/v1/fansly/posts/schedule`
-- Params: `channelId` (Required), `id` (Optional), `content` (Optional), `wallIds` (Optional), `pinWallIds` (Optional), `attachments` (Optional), `scheduledFor` (Optional), `expiresAt` (Optional), `fypFlags` (Optional), `inReplyTo` (Optional), `quotedPostId` (Optional), `pinned` (Optional), `postReplyPermissionFlags` (Optional), `price` (Optional)
+- Params: `channelId` (Required), `id` (Optional), `content` (Optional), `wallIds` (Optional), `pinWallIds` (Optional), `attachments` (Optional), `scheduledFor` (Optional), `expiresAt` (Optional), `fypFlags` (Optional), `inReplyTo` (Optional), `quotedPostId` (Optional), `pinned` (Optional), `postReplyPermissionFlags` (Optional), `price` (Optional), `idempotencyKey` (Optional)
 ### `fansly_posts_scheduled_list`
 
 List scheduled Fansly posts. Lists all scheduled posts for the channel.
@@ -154,7 +154,7 @@ Cancel a scheduled Fansly post. Cancels a scheduled post by ID.
 
 - Scope: `fansly:write`
 - REST: `POST /api/v1/fansly/posts/scheduled/cancel`
-- Params: `channelId` (Required), `postId` (Required)
+- Params: `channelId` (Required), `postId` (Required), `idempotencyKey` (Optional)
 ### `fansly_posts_timeline_home`
 
 Get the Fansly home timeline. Fetches the home timeline with mode and time-window cursors.
@@ -175,14 +175,14 @@ Like a Fansly post. Likes a Fansly post.
 
 - Scope: `fansly:write`
 - REST: `POST /api/v1/fansly/posts/like`
-- Params: `channelId` (Required), `postId` (Required)
+- Params: `channelId` (Required), `postId` (Required), `idempotencyKey` (Optional)
 ### `fansly_posts_unlike`
 
 Unlike a Fansly post. Removes a like from a Fansly post.
 
 - Scope: `fansly:write`
 - REST: `POST /api/v1/fansly/posts/unlike`
-- Params: `channelId` (Required), `postId` (Required)
+- Params: `channelId` (Required), `postId` (Required), `idempotencyKey` (Optional)
 
 ## Media
 
@@ -227,7 +227,7 @@ Update Fansly media offer permissions. Updates access permissions, price, whitel
 
 - Scope: `fansly:write`
 - REST: `POST /api/v1/fansly/media/permissions/update`
-- Params: `channelId` (Required), `id` (Required), `offerKind` (Optional), `permissions` (Required), `price` (Optional), `whitelist` (Optional), `tags` (Optional)
+- Params: `channelId` (Required), `id` (Required), `offerKind` (Optional), `permissions` (Required), `price` (Optional), `whitelist` (Optional), `tags` (Optional), `idempotencyKey` (Optional)
 ### `fansly_media_purchase_history`
 
 Get Fansly media purchase history. Fetches buyer purchase order history for a Fansly account media offer or media bundle.
@@ -248,14 +248,14 @@ Delete Fansly media. Deletes a media item by ID.
 
 - Scope: `fansly:write`
 - REST: `POST /api/v1/fansly/media/delete`
-- Params: `channelId` (Required), `mediaId` (Required)
+- Params: `channelId` (Required), `mediaId` (Required), `idempotencyKey` (Optional)
 ### `fansly_vault_folders_create`
 
 Create a Fansly vault album. Creates a vault album; the payload is forwarded to the Fansly API.
 
 - Scope: `fansly:write`
 - REST: `POST /api/v1/fansly/vault/folders/create`
-- Params: `channelId` (Required), `name` (Required), `description` (Optional), `mediaIds` (Optional)
+- Params: `channelId` (Required), `name` (Required), `description` (Optional), `mediaIds` (Optional), `idempotencyKey` (Optional)
 
 ## Walls
 
@@ -272,35 +272,35 @@ Create a Fansly wall. Creates a profile wall on the channel.
 
 - Scope: `fansly:write`
 - REST: `POST /api/v1/fansly/walls/create`
-- Params: `channelId` (Required), `name` (Required), `description` (Optional), `defaultWall` (Optional), `mainWall` (Optional), `private` (Optional), `pos` (Optional)
+- Params: `channelId` (Required), `name` (Required), `description` (Optional), `defaultWall` (Optional), `mainWall` (Optional), `private` (Optional), `pos` (Optional), `idempotencyKey` (Optional)
 ### `fansly_walls_order`
 
 Reorder Fansly walls. Updates the display order of the creator's walls.
 
 - Scope: `fansly:write`
 - REST: `POST /api/v1/fansly/walls/order`
-- Params: `channelId` (Required), `wallOrder` (Required)
+- Params: `channelId` (Required), `wallOrder` (Required), `idempotencyKey` (Optional)
 ### `fansly_walls_delete`
 
 Delete a Fansly wall. Deletes a profile wall by ID.
 
 - Scope: `fansly:write`
 - REST: `POST /api/v1/fansly/walls/delete`
-- Params: `channelId` (Required), `wallId` (Required)
+- Params: `channelId` (Required), `wallId` (Required), `idempotencyKey` (Optional)
 ### `fansly_walls_posts_add`
 
 Add a post to Fansly walls. Adds a post to one or more walls.
 
 - Scope: `fansly:write`
 - REST: `POST /api/v1/fansly/walls/posts/add`
-- Params: `channelId` (Required), `postId` (Required), `wallIds` (Required)
+- Params: `channelId` (Required), `postId` (Required), `wallIds` (Required), `idempotencyKey` (Optional)
 ### `fansly_walls_posts_remove`
 
 Remove a post from a Fansly wall. Removes a post from a wall.
 
 - Scope: `fansly:write`
 - REST: `POST /api/v1/fansly/walls/posts/remove`
-- Params: `channelId` (Required), `postId` (Required), `wallId` (Required)
+- Params: `channelId` (Required), `postId` (Required), `wallId` (Required), `idempotencyKey` (Optional)
 
 ## Messaging
 
@@ -317,7 +317,7 @@ Acknowledge Fansly messages. Marks messages as delivered (type 1) or read (type 
 
 - Scope: `fansly:write`
 - REST: `POST /api/v1/fansly/conversations/messages/ack`
-- Params: `channelId` (Required), `type` (Optional), `messageIds` (Required)
+- Params: `channelId` (Required), `type` (Optional), `messageIds` (Required), `idempotencyKey` (Optional)
 ### `fansly_conversations_messages`
 
 List Fansly conversations. Lists messaging conversations with search, tier, list and pagination filters.
@@ -338,21 +338,21 @@ Announce typing in a Fansly chat. Sends a typing indicator for a chat group.
 
 - Scope: `fansly:write`
 - REST: `POST /api/v1/fansly/conversations/typing`
-- Params: `channelId` (Required), `groupId` (Required)
+- Params: `channelId` (Required), `groupId` (Required), `idempotencyKey` (Optional)
 ### `fansly_conversations_message_send`
 
 Send a Fansly direct message. Sends a direct message in a chat group with optional media, locked text and whitelisted accounts.
 
 - Scope: `fansly:write`
 - REST: `POST /api/v1/fansly/conversations/message/send`
-- Params: `channelId` (Required), `chatId` (Required), `messageData` (Required), `whitelist` (Optional)
+- Params: `channelId` (Required), `chatId` (Required), `messageData` (Required), `whitelist` (Optional), `idempotencyKey` (Optional)
 ### `fansly_conversations_message_delete`
 
 Delete a Fansly message. Deletes a sent message by ID.
 
 - Scope: `fansly:write`
 - REST: `POST /api/v1/fansly/conversations/message/delete`
-- Params: `channelId` (Required), `messageId` (Required)
+- Params: `channelId` (Required), `messageId` (Required), `idempotencyKey` (Optional)
 ### `fansly_conversations_messages_batch`
 
 Get Fansly messages in batch. Fetches multiple messages by IDs.
@@ -366,21 +366,21 @@ Like a Fansly message. Creates a reaction on a message.
 
 - Scope: `fansly:write`
 - REST: `POST /api/v1/fansly/conversations/message/like`
-- Params: `channelId` (Required), `messageId` (Required), `type` (Optional)
+- Params: `channelId` (Required), `messageId` (Required), `type` (Optional), `idempotencyKey` (Optional)
 ### `fansly_conversations_message_unlike`
 
 Unlike a Fansly message. Removes a reaction from a message.
 
 - Scope: `fansly:write`
 - REST: `POST /api/v1/fansly/conversations/message/unlike`
-- Params: `channelId` (Required), `messageId` (Required), `type` (Optional)
+- Params: `channelId` (Required), `messageId` (Required), `type` (Optional), `idempotencyKey` (Optional)
 ### `fansly_conversations_typing_announce`
 
 Announce typing in a Fansly group. Announces typing activity in a messaging group.
 
 - Scope: `fansly:write`
 - REST: `POST /api/v1/fansly/conversations/typing/announce`
-- Params: `channelId` (Required), `groupId` (Required)
+- Params: `channelId` (Required), `groupId` (Required), `idempotencyKey` (Optional)
 ### `fansly_broadcasts_list`
 
 List scheduled Fansly broadcasts. Lists scheduled broadcast messages.
@@ -394,14 +394,14 @@ Edit a scheduled Fansly broadcast. Edits a scheduled broadcast; the payload is f
 
 - Scope: `fansly:write`
 - REST: `POST /api/v1/fansly/broadcasts/update`
-- Params: `channelId` (Required), `broadcastId` (Required), `type` (Optional), `attachments` (Optional), `likes` (Optional), `content` (Optional), `scheduledFor` (Optional), `inReplyTo` (Optional)
+- Params: `channelId` (Required), `broadcastId` (Required), `type` (Optional), `attachments` (Optional), `likes` (Optional), `content` (Optional), `scheduledFor` (Optional), `inReplyTo` (Optional), `idempotencyKey` (Optional)
 ### `fansly_broadcasts_cancel`
 
 Cancel a scheduled Fansly broadcast. Cancels a scheduled broadcast by ID.
 
 - Scope: `fansly:write`
 - REST: `POST /api/v1/fansly/broadcasts/cancel`
-- Params: `channelId` (Required), `broadcastId` (Required)
+- Params: `channelId` (Required), `broadcastId` (Required), `idempotencyKey` (Optional)
 
 ## Fans
 
@@ -425,21 +425,21 @@ Update a Fansly subscriber. Updates a subscriber's properties; extra fields are 
 
 - Scope: `fansly:write`
 - REST: `POST /api/v1/fansly/subscribers/update`
-- Params: `channelId` (Required), `subscriberId` (Required), `notes` (Optional)
+- Params: `channelId` (Required), `subscriberId` (Required), `notes` (Optional), `idempotencyKey` (Optional)
 ### `fansly_fans_notes_create`
 
 Create a Fansly subscriber note. Creates a private note on a subscriber.
 
 - Scope: `fansly:write`
 - REST: `POST /api/v1/fansly/fans/notes/create`
-- Params: `channelId` (Required), `contentId` (Required), `contentType` (Required), `note` (Required), `title` (Required)
+- Params: `channelId` (Required), `contentId` (Required), `contentType` (Required), `note` (Required), `title` (Required), `idempotencyKey` (Optional)
 ### `fansly_fans_notes_delete`
 
 Delete a Fansly subscriber note. Deletes a private note from a subscriber.
 
 - Scope: `fansly:write`
 - REST: `POST /api/v1/fansly/fans/notes/delete`
-- Params: `channelId` (Required), `accountId` (Required), `contentId` (Required), `contentType` (Required), `title` (Required), `note` (Required), `id` (Required)
+- Params: `channelId` (Required), `accountId` (Required), `contentId` (Required), `contentType` (Required), `title` (Required), `note` (Required), `id` (Required), `idempotencyKey` (Optional)
 
 ## Subscriptions
 
@@ -463,21 +463,21 @@ Create a Fansly subscription tier. Creates a subscription tier; the payload is f
 
 - Scope: `fansly:write`
 - REST: `POST /api/v1/fansly/subscriptions/tiers/create`
-- Params: `channelId` (Required), `name` (Required), `price` (Required), `color` (Optional), `benefits` (Optional), `maxSubscribers` (Optional)
+- Params: `channelId` (Required), `name` (Required), `price` (Required), `color` (Optional), `benefits` (Optional), `maxSubscribers` (Optional), `idempotencyKey` (Optional)
 ### `fansly_subscriptions_tiers_edit`
 
 Edit a Fansly subscription tier. Edits a subscription tier; the payload is forwarded to the Fansly API.
 
 - Scope: `fansly:write`
 - REST: `POST /api/v1/fansly/subscriptions/tiers/edit`
-- Params: `channelId` (Required), `tierId` (Required), `name` (Optional), `price` (Optional), `color` (Optional), `benefits` (Optional), `maxSubscribers` (Optional)
+- Params: `channelId` (Required), `tierId` (Required), `name` (Optional), `price` (Optional), `color` (Optional), `benefits` (Optional), `maxSubscribers` (Optional), `idempotencyKey` (Optional)
 ### `fansly_subscriptions_tiers_delete`
 
 Delete a Fansly subscription tier. Deletes a subscription tier by ID.
 
 - Scope: `fansly:write`
 - REST: `POST /api/v1/fansly/subscriptions/tiers/delete`
-- Params: `channelId` (Required), `subscriptionTierId` (Required)
+- Params: `channelId` (Required), `subscriptionTierId` (Required), `idempotencyKey` (Optional)
 
 ## Wallet
 
@@ -601,7 +601,7 @@ Create a Fansly list. Creates a custom account list.
 
 - Scope: `fansly:write`
 - REST: `POST /api/v1/fansly/lists/create`
-- Params: `channelId` (Required), `name` (Required), `description` (Optional)
+- Params: `channelId` (Required), `name` (Required), `description` (Optional), `idempotencyKey` (Optional)
 ### `fansly_fans_search`
 
 Search Fansly users. Searches Fansly users globally by query.

@@ -42,7 +42,7 @@ Create a Pinterest board
 
 - Scope: `pinterest:write`
 - REST: `POST /api/v1/pinterest/boards/create`
-- Params: `channelId` (Required), `name` (Required), `description` (Optional), `privacy` (Optional), `is_ads_only` (Optional)
+- Params: `channelId` (Required), `name` (Required), `description` (Optional), `privacy` (Optional), `is_ads_only` (Optional), `idempotencyKey` (Optional)
 ### `pinterest_boards_sections`
 
 List Pinterest board sections
@@ -56,14 +56,14 @@ Update a Pinterest board
 
 - Scope: `pinterest:write`
 - REST: `POST /api/v1/pinterest/boards/update`
-- Params: `channelId` (Required), `board_id` (Required), `ad_account_id` (Optional), `bookmark` (Optional), `page_size` (Optional), `name` (Optional), `description` (Optional), `privacy` (Optional)
+- Params: `channelId` (Required), `board_id` (Required), `ad_account_id` (Optional), `bookmark` (Optional), `page_size` (Optional), `name` (Optional), `description` (Optional), `privacy` (Optional), `idempotencyKey` (Optional)
 ### `pinterest_boards_delete`
 
 Delete a Pinterest board
 
 - Scope: `pinterest:write`
 - REST: `POST /api/v1/pinterest/boards/delete`
-- Params: `channelId` (Required), `board_id` (Required), `ad_account_id` (Optional), `bookmark` (Optional), `page_size` (Optional)
+- Params: `channelId` (Required), `board_id` (Required), `ad_account_id` (Optional), `bookmark` (Optional), `page_size` (Optional), `idempotencyKey` (Optional)
 ### `pinterest_boards_pins`
 
 List pins on a Pinterest board
@@ -77,21 +77,21 @@ Create a Pinterest board section
 
 - Scope: `pinterest:write`
 - REST: `POST /api/v1/pinterest/boards/sections/create`
-- Params: `channelId` (Required), `board_id` (Required), `name` (Required), `ad_account_id` (Optional)
+- Params: `channelId` (Required), `board_id` (Required), `name` (Required), `ad_account_id` (Optional), `idempotencyKey` (Optional)
 ### `pinterest_boards_sections_update`
 
 Update a Pinterest board section
 
 - Scope: `pinterest:write`
 - REST: `POST /api/v1/pinterest/boards/sections/update`
-- Params: `channelId` (Required), `board_id` (Required), `section_id` (Required), `name` (Required), `ad_account_id` (Optional)
+- Params: `channelId` (Required), `board_id` (Required), `section_id` (Required), `name` (Required), `ad_account_id` (Optional), `idempotencyKey` (Optional)
 ### `pinterest_boards_sections_delete`
 
 Delete a Pinterest board section
 
 - Scope: `pinterest:write`
 - REST: `POST /api/v1/pinterest/boards/sections/delete`
-- Params: `channelId` (Required), `board_id` (Required), `section_id` (Required), `ad_account_id` (Optional)
+- Params: `channelId` (Required), `board_id` (Required), `section_id` (Required), `ad_account_id` (Optional), `idempotencyKey` (Optional)
 ### `pinterest_boards_sections_pins`
 
 List pins on a Pinterest board section
@@ -122,21 +122,21 @@ Delete a Pinterest pin
 
 - Scope: `pinterest:write`
 - REST: `POST /api/v1/pinterest/posts/delete`
-- Params: `channelId` (Required), `params` (Required)
+- Params: `channelId` (Required), `params` (Required), `idempotencyKey` (Optional)
 ### `pinterest_posts_update`
 
 Update a Pinterest pin
 
 - Scope: `pinterest:write`
 - REST: `POST /api/v1/pinterest/posts/update`
-- Params: `channelId` (Required), `pinId` (Required), `adAccountId` (Optional), `params` (Required)
+- Params: `channelId` (Required), `pinId` (Required), `adAccountId` (Optional), `params` (Required), `idempotencyKey` (Optional)
 ### `pinterest_posts_save`
 
 Save a Pinterest pin to a board
 
 - Scope: `pinterest:write`
 - REST: `POST /api/v1/pinterest/posts/save`
-- Params: `channelId` (Required), `pinId` (Required), `adAccountId` (Optional), `params` (Required)
+- Params: `channelId` (Required), `pinId` (Required), `adAccountId` (Optional), `params` (Required), `idempotencyKey` (Optional)
 ### `pinterest_posts_pins`
 
 List the Pinterest account's pins
@@ -170,7 +170,7 @@ Register a Pinterest media upload
 
 - Scope: `pinterest:write`
 - REST: `POST /api/v1/pinterest/media/register`
-- Params: `channelId` (Required), `params` (Required)
+- Params: `channelId` (Required), `params` (Required), `idempotencyKey` (Optional)
 ### `pinterest_media_get`
 
 Get Pinterest media upload status

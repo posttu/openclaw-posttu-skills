@@ -9,6 +9,10 @@ This skill teaches the agent how to operate **connected platform channels** via 
 
 Use `fanvue_fans_insights` with `channelId`, `creatorUserUuid` and `userUuid`. The OnlyFans aliases `onlyfans_fans_block` and `onlyfans_fans_restrict` list blocked or restricted fans using `onlyfans:read`. They leave access unchanged.
 
+Use the documented GET route for supported connected reads or the existing POST route. Choose one method per request. Both use the same channel permissions. MCP tool names remain unchanged. Check `success`, `code`, `requestId` and any `outcomes`. Never automatically replay a partial or unconfirmed write. [Read and error handling](https://docs.posttu.com/api-reference/overview#read-connected-accounts-and-posts).
+
+For a platform write, pass an optional `idempotencyKey` in MCP or the `Idempotency-Key` header in REST. Keep the key and payload identical for one approved intent. A separately approved repeat needs a new key. Reads do not use keys.
+
 ## When to use this skill
 
 - The user asks to read or act on data from one of their **connected** platform accounts (posts, comments, DMs, analytics, monetization).
@@ -51,7 +55,7 @@ Progressive disclosure: read only the reference file for the platform in questio
 ### Twitter (15 tools)
 - **[twitter.md](references/twitter.md)**
 
-### TikTok (13 tools)
+### TikTok (18 tools)
 - **[tiktok.md](references/tiktok.md)**
 
 ### Threads (17 tools)

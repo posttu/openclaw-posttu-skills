@@ -49,7 +49,7 @@ Send an X direct message. Sends a direct message in a conversation, optionally w
 
 - Scope: `twitter:write`
 - REST: `POST /api/v1/twitter/conversations/message/send`
-- Params: `channelId` (Required), `chatId` (Required), `messageData` (Required), `forceEncrypted` (Optional), `forceStandard` (Optional)
+- Params: `channelId` (Required), `chatId` (Required), `messageData` (Required), `forceEncrypted` (Optional), `forceStandard` (Optional), `idempotencyKey` (Optional)
 ### `twitter_conversations_by_user`
 
 List X conversations with a user. Lists DM conversations with a specific X user, paginated.
@@ -62,7 +62,7 @@ List X conversations with a user. Lists DM conversations with a specific X user,
 
 ### `twitter_posts_get`
 
-Get tweets. Retrieves one or more tweets by ID.
+Get tweets. Retrieves one or more tweets by ID. If only some results are available, partial is true and warnings identify missing results by zero-based input index where known.
 
 - Scope: `twitter:read`
 - REST: `POST /api/v1/twitter/posts/get`
@@ -80,35 +80,35 @@ Delete X posts. Deletes one or more tweets by ID.
 
 - Scope: `twitter:write`
 - REST: `POST /api/v1/twitter/posts/delete`
-- Params: `channelId` (Required), `tweetIds` (Required)
+- Params: `channelId` (Required), `tweetIds` (Required), `idempotencyKey` (Optional)
 ### `twitter_posts_like`
 
 Like an X post. Likes a tweet.
 
 - Scope: `twitter:write`
 - REST: `POST /api/v1/twitter/posts/like`
-- Params: `channelId` (Required), `tweetId` (Required)
+- Params: `channelId` (Required), `tweetId` (Required), `idempotencyKey` (Optional)
 ### `twitter_posts_unlike`
 
 Unlike an X post. Removes a like from a tweet.
 
 - Scope: `twitter:write`
 - REST: `POST /api/v1/twitter/posts/unlike`
-- Params: `channelId` (Required), `tweetId` (Required)
+- Params: `channelId` (Required), `tweetId` (Required), `idempotencyKey` (Optional)
 ### `twitter_posts_repost`
 
 Repost an X post. Reposts a tweet.
 
 - Scope: `twitter:write`
 - REST: `POST /api/v1/twitter/posts/repost`
-- Params: `channelId` (Required), `tweetId` (Required)
+- Params: `channelId` (Required), `tweetId` (Required), `idempotencyKey` (Optional)
 ### `twitter_posts_unrepost`
 
 Unrepost an X post. Removes a repost from a tweet.
 
 - Scope: `twitter:write`
 - REST: `POST /api/v1/twitter/posts/unrepost`
-- Params: `channelId` (Required), `tweetId` (Required)
+- Params: `channelId` (Required), `tweetId` (Required), `idempotencyKey` (Optional)
 
 ## Comments
 
@@ -118,11 +118,11 @@ Reply to an X post. Creates a reply on a tweet, optionally with media from the w
 
 - Scope: `twitter:write`
 - REST: `POST /api/v1/twitter/posts/comments/create`
-- Params: `channelId` (Required), `externalCommentId` (Optional), `externalPostId` (Optional), `messageData` (Required)
+- Params: `channelId` (Required), `externalCommentId` (Optional), `externalPostId` (Optional), `messageData` (Required), `idempotencyKey` (Optional)
 ### `twitter_posts_comments_delete`
 
 Delete an X comment. Deletes a tweet reply by ID.
 
 - Scope: `twitter:write`
 - REST: `POST /api/v1/twitter/posts/comments/delete`
-- Params: `channelId` (Required), `externalCommentId` (Required), `externalPostId` (Optional)
+- Params: `channelId` (Required), `externalCommentId` (Required), `externalPostId` (Optional), `idempotencyKey` (Optional)

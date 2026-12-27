@@ -62,14 +62,14 @@ Delete Threads posts. Deletes one or more Threads posts by ID.
 
 - Scope: `threads:write`
 - REST: `POST /api/v1/threads/posts/delete`
-- Params: `channelId` (Required), `postIds` (Required)
+- Params: `channelId` (Required), `postIds` (Required), `idempotencyKey` (Optional)
 ### `threads_posts_create_poll`
 
 Create a Threads poll. Publishes a poll post with 2–4 options, optionally with a publish delay.
 
 - Scope: `threads:write`
 - REST: `POST /api/v1/threads/posts/create/poll`
-- Params: `channelId` (Required), `text` (Required), `options` (Required), `publishDelaySec` (Optional)
+- Params: `channelId` (Required), `text` (Required), `options` (Required), `publishDelaySec` (Optional), `idempotencyKey` (Optional)
 ### `threads_posts_poll_get`
 
 Get Threads poll results. Fetches poll results for a Threads post.
@@ -83,42 +83,42 @@ Repost a Threads post. Reposts a Threads post to the channel's profile.
 
 - Scope: `threads:write`
 - REST: `POST /api/v1/threads/posts/repost`
-- Params: `channelId` (Required), `externalPostId` (Required)
+- Params: `channelId` (Required), `externalPostId` (Required), `idempotencyKey` (Optional)
 ### `threads_posts_unrepost`
 
 Remove a Threads repost. Removes a repost, identified either by repost ID or by the reposted post's ID.
 
 - Scope: `threads:write`
 - REST: `POST /api/v1/threads/posts/unrepost`
-- Params: `channelId` (Required), `externalPostId` (Required)
+- Params: `channelId` (Required), `externalPostId` (Required), `idempotencyKey` (Optional)
 ### `threads_posts_reposts_list`
 
 List Threads reposts. Lists the channel's reposts.
 
 - Scope: `threads:read`
 - REST: `POST /api/v1/threads/posts/reposts/list`
-- Params: `channelId` (Required), `limit` (Optional)
+- Params: `channelId` (Required), `limit` (Optional), `cursor` (Optional)
 ### `threads_posts_quote`
 
 Quote a Threads post. Quotes an existing Threads post with optional text, media or a link attachment.
 
 - Scope: `threads:write`
 - REST: `POST /api/v1/threads/posts/quote`
-- Params: `channelId` (Required), `quotePostId` (Required), `text` (Optional), `mediaIds` (Optional), `linkAttachment` (Optional), `publishDelaySec` (Optional)
+- Params: `channelId` (Required), `quotePostId` (Required), `text` (Optional), `mediaIds` (Optional), `linkAttachment` (Optional), `publishDelaySec` (Optional), `idempotencyKey` (Optional)
 ### `threads_posts_quotes_list`
 
 List Threads quote posts. Lists the channel's quote posts.
 
 - Scope: `threads:read`
 - REST: `POST /api/v1/threads/posts/quotes/list`
-- Params: `channelId` (Required), `limit` (Optional)
+- Params: `channelId` (Required), `limit` (Optional), `cursor` (Optional)
 ### `threads_posts_create_quote`
 
 Create a Threads quote post. Publishes a quote post, optionally with text, media, a link attachment and a publish delay.
 
 - Scope: `threads:write`
 - REST: `POST /api/v1/threads/posts/create/quote`
-- Params: `channelId` (Required), `quotePostId` (Required), `text` (Optional), `mediaIds` (Optional), `linkAttachment` (Optional), `publishDelaySec` (Optional)
+- Params: `channelId` (Required), `quotePostId` (Required), `text` (Optional), `mediaIds` (Optional), `linkAttachment` (Optional), `publishDelaySec` (Optional), `idempotencyKey` (Optional)
 
 ## Comments
 
@@ -128,14 +128,14 @@ Reply to a Threads post. Creates a reply on a Threads post, optionally attaching
 
 - Scope: `threads:write`
 - REST: `POST /api/v1/threads/posts/comments/create`
-- Params: `channelId` (Required), `externalCommentId` (Optional), `externalPostId` (Optional), `messageData` (Required)
+- Params: `channelId` (Required), `externalCommentId` (Optional), `externalPostId` (Optional), `messageData` (Required), `idempotencyKey` (Optional)
 ### `threads_posts_comments_hide`
 
 Hide a Threads reply. Hides or unhides a reply on a Threads post.
 
 - Scope: `threads:write`
 - REST: `POST /api/v1/threads/posts/comments/hide`
-- Params: `channelId` (Required), `externalCommentId` (Required), `hide` (Required)
+- Params: `channelId` (Required), `externalCommentId` (Required), `hide` (Required), `idempotencyKey` (Optional)
 
 ## Search
 
