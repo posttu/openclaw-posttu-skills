@@ -17,14 +17,14 @@ These tools act on a **connected Twitter channel** in your Posttu workspace — 
 Get the authenticated X creator profile. Returns the X profile of the authenticated creator for the given channel.
 
 - Scope: `twitter:read`
-- REST: `POST /api/v1/twitter/account/me`
+- REST: `GET /api/v1/twitter/account/me`
 - Params: `channelId` (Required)
 ### `twitter_profile`
 
 Look up an X user. Resolves an X user by ID, or by username when `isUsername` is true.
 
 - Scope: `twitter:read`
-- REST: `POST /api/v1/twitter/profile`
+- REST: `GET /api/v1/twitter/profile`
 - Params: `channelId` (Required), `userId` (Required), `isUsername` (Optional)
 
 ## Messaging
@@ -34,14 +34,14 @@ Look up an X user. Resolves an X user by ID, or by username when `isUsername` is
 List X DM conversations. Lists the channel's direct-message conversations, paginated by X pagination token.
 
 - Scope: `twitter:read`
-- REST: `POST /api/v1/twitter/conversations`
+- REST: `GET /api/v1/twitter/conversations`
 - Params: `channelId` (Required), `paginationToken` (Optional)
 ### `twitter_conversations_messages`
 
 List X conversation messages. Lists messages in a direct-message conversation, paginated.
 
 - Scope: `twitter:read`
-- REST: `POST /api/v1/twitter/conversations/messages`
+- REST: `GET /api/v1/twitter/conversations/messages`
 - Params: `channelId` (Required), `chatId` (Required), `paginationToken` (Optional)
 ### `twitter_conversations_message_send`
 
@@ -55,7 +55,7 @@ Send an X direct message. Sends a direct message in a conversation, optionally w
 List X conversations with a user. Lists DM conversations with a specific X user, paginated.
 
 - Scope: `twitter:read`
-- REST: `POST /api/v1/twitter/conversations/by-user`
+- REST: `GET /api/v1/twitter/conversations/by-user`
 - Params: `channelId` (Required), `userId` (Required), `paginationToken` (Optional)
 
 ## Posts
@@ -65,14 +65,14 @@ List X conversations with a user. Lists DM conversations with a specific X user,
 Get tweets. Retrieves one or more tweets by ID. If only some results are available, partial is true and warnings identify missing results by zero-based input index where known.
 
 - Scope: `twitter:read`
-- REST: `POST /api/v1/twitter/posts/get`
+- REST: `GET /api/v1/twitter/posts/item`
 - Params: `channelId` (Required), `tweetId` (Required)
 ### `twitter_posts_list`
 
 List X posts. Lists the channel's tweets, paginated.
 
 - Scope: `twitter:read`
-- REST: `POST /api/v1/twitter/posts/list`
+- REST: `GET /api/v1/twitter/posts`
 - Params: `channelId` (Required), `limit` (Optional), `cursor` (Optional)
 ### `twitter_posts_delete`
 

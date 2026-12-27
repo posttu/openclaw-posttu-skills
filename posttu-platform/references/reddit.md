@@ -17,14 +17,14 @@ These tools act on a **connected Reddit channel** in your Posttu workspace — u
 Get the authenticated Reddit creator profile
 
 - Scope: `reddit:read`
-- REST: `POST /api/v1/reddit/account/me`
+- REST: `GET /api/v1/reddit/account/me`
 - Params: `channelId` (Required)
 ### `reddit_users_profile`
 
 Look up a Reddit user profile
 
 - Scope: `reddit:read`
-- REST: `POST /api/v1/reddit/users/profile`
+- REST: `GET /api/v1/reddit/users/profile`
 - Params: `channelId` (Required), `username` (Required)
 ### `reddit_subreddits_search_by_name`
 
@@ -45,21 +45,21 @@ Search subreddits by relevance
 List a subreddit's post flair templates. Fetches the user-selectable post flairs of a subreddit and whether the subreddit requires a flair to post.
 
 - Scope: `reddit:read`
-- REST: `POST /api/v1/reddit/subreddits/flairs`
+- REST: `GET /api/v1/reddit/subreddits/flairs`
 - Params: `subreddit` (Required), `channelId` (Optional)
 ### `reddit_subreddits_wiki`
 
 List a subreddit's wiki pages. Fetches the wiki pages of a subreddit. Revision metadata is only returned when fetching a single page.
 
 - Scope: `reddit:read`
-- REST: `POST /api/v1/reddit/subreddits/wiki`
+- REST: `GET /api/v1/reddit/subreddits/wiki`
 - Params: `subreddit` (Required), `channelId` (Optional)
 ### `reddit_subreddits_wiki_page`
 
 Get a subreddit's wiki page. Fetches a single wiki page of a subreddit, including its Markdown content and revision metadata.
 
 - Scope: `reddit:read`
-- REST: `POST /api/v1/reddit/subreddits/wiki/page`
+- REST: `GET /api/v1/reddit/subreddits/wiki/page`
 - Params: `subreddit` (Required), `pageName` (Required), `channelId` (Optional)
 ### `reddit_info`
 
@@ -76,14 +76,14 @@ Fetches item(s) by fullnames, url, or subreddits
 Get a Reddit post
 
 - Scope: `reddit:read`
-- REST: `POST /api/v1/reddit/posts/get`
+- REST: `GET /api/v1/reddit/posts/item`
 - Params: `channelId` (Required), `postId` (Required)
 ### `reddit_posts_list`
 
 List Reddit posts
 
 - Scope: `reddit:read`
-- REST: `POST /api/v1/reddit/posts/list`
+- REST: `GET /api/v1/reddit/posts`
 - Params: `channelId` (Required), `limit` (Optional), `cursor` (Optional)
 ### `reddit_posts_delete`
 

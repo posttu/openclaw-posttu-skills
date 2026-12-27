@@ -17,7 +17,7 @@ These tools act on a **connected Instagram channel** in your Posttu workspace â€
 Get the authenticated Instagram creator profile
 
 - Scope: `instagram:read`
-- REST: `POST /api/v1/instagram/account/me`
+- REST: `GET /api/v1/instagram/account/me`
 - Params: `channelId` (Required)
 
 ## Messaging
@@ -27,14 +27,14 @@ Get the authenticated Instagram creator profile
 List Instagram DM conversations
 
 - Scope: `instagram:read`
-- REST: `POST /api/v1/instagram/conversations`
+- REST: `GET /api/v1/instagram/conversations`
 - Params: `channelId` (Required), `fields` (Optional), `limit` (Optional)
 ### `instagram_conversations_messages`
 
 List Instagram conversation messages
 
 - Scope: `instagram:read`
-- REST: `POST /api/v1/instagram/conversations/messages`
+- REST: `GET /api/v1/instagram/conversations/messages`
 - Params: `channelId` (Required), `chatId` (Required)
 ### `instagram_conversations_message_send`
 
@@ -58,28 +58,28 @@ Query Instagram account analytics
 Get Instagram content performance metrics
 
 - Scope: `instagram:read`
-- REST: `POST /api/v1/instagram/analytics/content`
+- REST: `GET /api/v1/instagram/analytics/content`
 - Params: `channelId` (Required)
 ### `instagram_analytics_follower_growth`
 
 Get Instagram follower growth metrics
 
 - Scope: `instagram:read`
-- REST: `POST /api/v1/instagram/analytics/follower-growth`
+- REST: `GET /api/v1/instagram/analytics/follower-growth`
 - Params: `channelId` (Required)
 ### `instagram_analytics_profile_activity`
 
 Get Instagram profile activity metrics
 
 - Scope: `instagram:read`
-- REST: `POST /api/v1/instagram/analytics/profile-activity`
+- REST: `GET /api/v1/instagram/analytics/profile-activity`
 - Params: `channelId` (Required)
 ### `instagram_posts_analytics`
 
 Get Instagram post analytics
 
 - Scope: `instagram:read`
-- REST: `POST /api/v1/instagram/posts/analytics`
+- REST: `GET /api/v1/instagram/posts/analytics`
 - Params: `channelId` (Required), `postId` (Required), `type` (Required)
 ### `instagram_posts_metrics`
 
@@ -96,21 +96,21 @@ Get Instagram post metrics
 Get an Instagram post
 
 - Scope: `instagram:read`
-- REST: `POST /api/v1/instagram/posts/get`
+- REST: `GET /api/v1/instagram/posts/item`
 - Params: `channelId` (Required), `postId` (Required)
 ### `instagram_posts_list`
 
 List Instagram posts
 
 - Scope: `instagram:read`
-- REST: `POST /api/v1/instagram/posts/list`
+- REST: `GET /api/v1/instagram/posts`
 - Params: `channelId` (Required), `limit` (Optional), `cursor` (Optional)
 ### `instagram_posts_publishing_limit`
 
 Get the Instagram publishing limit
 
 - Scope: `instagram:read`
-- REST: `POST /api/v1/instagram/posts/publishing-limit`
+- REST: `GET /api/v1/instagram/posts/publishing-limit`
 - Params: `channelId` (Required)
 
 ## Comments
@@ -141,14 +141,14 @@ Hide an Instagram comment
 Get an Instagram comment
 
 - Scope: `instagram:read`
-- REST: `POST /api/v1/instagram/posts/comments/get`
+- REST: `GET /api/v1/instagram/posts/comments/item`
 - Params: `channelId` (Required), `commentId` (Required), `fields` (Optional)
 ### `instagram_posts_comments_replies`
 
 List Instagram comment replies
 
 - Scope: `instagram:read`
-- REST: `POST /api/v1/instagram/posts/comments/replies`
+- REST: `GET /api/v1/instagram/posts/comments/replies`
 - Params: `channelId` (Required), `commentId` (Required), `fields` (Optional)
 
 ## Media
@@ -158,5 +158,5 @@ List Instagram comment replies
 Get raw Instagram media fields
 
 - Scope: `instagram:read`
-- REST: `POST /api/v1/instagram/posts/media`
+- REST: `GET /api/v1/instagram/posts/media`
 - Params: `channelId` (Required), `postId` (Required), `fields` (Optional), `edges` (Optional)

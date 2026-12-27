@@ -17,7 +17,7 @@ These tools act on a **connected Mastodon channel** in your Posttu workspace —
 Get the authenticated Mastodon account
 
 - Scope: `mastodon:read`
-- REST: `POST /api/v1/mastodon/account/me`
+- REST: `GET /api/v1/mastodon/account/me`
 - Params: `channelId` (Required), `instanceUrl` (Optional)
 ### `mastodon_account_update`
 
@@ -34,14 +34,14 @@ Update the Mastodon profile
 Get a Mastodon account
 
 - Scope: `mastodon:read`
-- REST: `POST /api/v1/mastodon/users/get`
+- REST: `GET /api/v1/mastodon/users/item`
 - Params: `channelId` (Required), `instanceUrl` (Optional), `userId` (Required)
 ### `mastodon_users_statuses`
 
 List Mastodon account statuses
 
 - Scope: `mastodon:read`
-- REST: `POST /api/v1/mastodon/users/statuses`
+- REST: `GET /api/v1/mastodon/users/statuses`
 - Params: `channelId` (Required), `instanceUrl` (Optional), `accountId` (Required), `limit` (Optional), `max_id` (Optional), `since_id` (Optional), `min_id` (Optional), `only_media` (Optional), `exclude_replies` (Optional), `exclude_reblogs` (Optional), `pinned` (Optional), `tagged` (Optional)
 ### `mastodon_users_relationships`
 
@@ -110,14 +110,14 @@ Search Mastodon accounts, statuses and hashtags
 Get Mastodon statuses
 
 - Scope: `mastodon:read`
-- REST: `POST /api/v1/mastodon/posts/get`
+- REST: `GET /api/v1/mastodon/posts/item`
 - Params: `channelId` (Required), `instanceUrl` (Optional), `postIds` (Required)
 ### `mastodon_posts_list`
 
 List Mastodon statuses
 
 - Scope: `mastodon:read`
-- REST: `POST /api/v1/mastodon/posts/list`
+- REST: `GET /api/v1/mastodon/posts`
 - Params: `channelId` (Required), `instanceUrl` (Optional), `limit` (Optional), `cursor` (Optional)
 ### `mastodon_posts_delete`
 
@@ -211,7 +211,7 @@ Unmute a Mastodon status
 Get a Mastodon poll
 
 - Scope: `mastodon:read`
-- REST: `POST /api/v1/mastodon/polls/get`
+- REST: `GET /api/v1/mastodon/polls/item`
 - Params: `channelId` (Required), `instanceUrl` (Optional), `pollId` (Required)
 ### `mastodon_polls_vote`
 
@@ -228,7 +228,7 @@ Vote in a Mastodon poll
 Get a Mastodon comment thread
 
 - Scope: `mastodon:read`
-- REST: `POST /api/v1/mastodon/posts/comments/get`
+- REST: `GET /api/v1/mastodon/posts/comments/item`
 - Params: `channelId` (Required), `instanceUrl` (Optional), `externalPostId` (Required)
 ### `mastodon_posts_comments_create`
 
@@ -252,7 +252,7 @@ Delete a Mastodon comment
 List Mastodon conversations
 
 - Scope: `mastodon:read`
-- REST: `POST /api/v1/mastodon/conversations`
+- REST: `GET /api/v1/mastodon/conversations`
 - Params: `channelId` (Required), `instanceUrl` (Optional), `limit` (Optional), `max_id` (Optional), `since_id` (Optional), `min_id` (Optional)
 ### `mastodon_conversations_read`
 
@@ -273,7 +273,7 @@ Delete a Mastodon conversation
 Find the conversation related to a status
 
 - Scope: `mastodon:read`
-- REST: `POST /api/v1/mastodon/conversations/find-by-status`
+- REST: `GET /api/v1/mastodon/conversations/find-by-status`
 - Params: `channelId` (Required), `instanceUrl` (Optional), `statusId` (Required), `senderAccountId` (Required), `inReplyToId` (Optional)
 ### `mastodon_conversations_message_send`
 
@@ -290,7 +290,7 @@ Send a Mastodon direct message
 Get a Mastodon media attachment
 
 - Scope: `mastodon:read`
-- REST: `POST /api/v1/mastodon/media/get`
+- REST: `GET /api/v1/mastodon/media/item`
 - Params: `channelId` (Required), `instanceUrl` (Optional), `mediaId` (Required)
 ### `mastodon_media_update`
 

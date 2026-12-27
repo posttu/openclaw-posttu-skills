@@ -17,7 +17,7 @@ These tools act on a **connected Pinterest channel** in your Posttu workspace â€
 Get the authenticated Pinterest account
 
 - Scope: `pinterest:read`
-- REST: `POST /api/v1/pinterest/account/me`
+- REST: `GET /api/v1/pinterest/account/me`
 - Params: `channelId` (Required)
 
 ## Boards
@@ -27,14 +27,14 @@ Get the authenticated Pinterest account
 List Pinterest boards
 
 - Scope: `pinterest:read`
-- REST: `POST /api/v1/pinterest/boards/list`
+- REST: `GET /api/v1/pinterest/boards`
 - Params: `channelId` (Required), `ad_account_id` (Optional), `bookmark` (Optional), `page_size` (Optional)
 ### `pinterest_boards_get`
 
 Get a Pinterest board
 
 - Scope: `pinterest:read`
-- REST: `POST /api/v1/pinterest/boards/get`
+- REST: `GET /api/v1/pinterest/boards/item`
 - Params: `channelId` (Required), `board_id` (Required)
 ### `pinterest_boards_create`
 
@@ -48,7 +48,7 @@ Create a Pinterest board
 List Pinterest board sections
 
 - Scope: `pinterest:read`
-- REST: `POST /api/v1/pinterest/boards/sections`
+- REST: `GET /api/v1/pinterest/boards/sections`
 - Params: `channelId` (Required), `board_id` (Required), `ad_account_id` (Optional), `bookmark` (Optional), `page_size` (Optional)
 ### `pinterest_boards_update`
 
@@ -69,7 +69,7 @@ Delete a Pinterest board
 List pins on a Pinterest board
 
 - Scope: `pinterest:read`
-- REST: `POST /api/v1/pinterest/boards/pins`
+- REST: `GET /api/v1/pinterest/boards/pins`
 - Params: `channelId` (Required), `board_id` (Required), `pin_filter` (Optional), `ad_account_id` (Optional), `bookmark` (Optional), `page_size` (Optional)
 ### `pinterest_boards_sections_create`
 
@@ -97,7 +97,7 @@ Delete a Pinterest board section
 List pins on a Pinterest board section
 
 - Scope: `pinterest:read`
-- REST: `POST /api/v1/pinterest/boards/sections/pins`
+- REST: `GET /api/v1/pinterest/boards/sections/pins`
 - Params: `channelId` (Required), `board_id` (Required), `section_id` (Required), `ad_account_id` (Optional), `bookmark` (Optional), `page_size` (Optional)
 
 ## Posts
@@ -107,14 +107,14 @@ List pins on a Pinterest board section
 List Pinterest pins
 
 - Scope: `pinterest:read`
-- REST: `POST /api/v1/pinterest/posts/list`
+- REST: `GET /api/v1/pinterest/posts`
 - Params: `channelId` (Required), `limit` (Optional), `cursor` (Optional)
 ### `pinterest_posts_get`
 
 Get a Pinterest pin
 
 - Scope: `pinterest:read`
-- REST: `POST /api/v1/pinterest/posts/get`
+- REST: `GET /api/v1/pinterest/posts/item`
 - Params: `channelId` (Required), `pinId` (Required), `adAccountId` (Optional)
 ### `pinterest_posts_delete`
 
@@ -142,7 +142,7 @@ Save a Pinterest pin to a board
 List the Pinterest account's pins
 
 - Scope: `pinterest:read`
-- REST: `POST /api/v1/pinterest/posts/pins`
+- REST: `GET /api/v1/pinterest/posts/pins`
 - Params: `channelId` (Required), `pin_filter` (Optional), `pin_metrics` (Optional), `include_protected_pins` (Optional), `pin_type` (Optional), `creative_types` (Optional), `ad_account_id` (Optional), `bookmark` (Optional), `page_size` (Optional)
 
 ## Analytics
@@ -162,7 +162,7 @@ Get Pinterest analytics for multiple pins
 List Pinterest media uploads
 
 - Scope: `pinterest:read`
-- REST: `POST /api/v1/pinterest/media/list`
+- REST: `GET /api/v1/pinterest/media`
 - Params: `channelId` (Required), `ad_account_id` (Optional), `bookmark` (Optional), `page_size` (Optional)
 ### `pinterest_media_register`
 

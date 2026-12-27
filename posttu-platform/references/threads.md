@@ -17,7 +17,7 @@ These tools act on a **connected Threads channel** in your Posttu workspace — 
 Get the authenticated Threads creator profile. Returns the Threads profile of the authenticated creator for the given channel.
 
 - Scope: `threads:read`
-- REST: `POST /api/v1/threads/account/me`
+- REST: `GET /api/v1/threads/account/me`
 - Params: `channelId` (Required)
 
 ## Users
@@ -27,7 +27,7 @@ Get the authenticated Threads creator profile. Returns the Threads profile of th
 Look up a Threads profile. Resolves a public Threads profile by username.
 
 - Scope: `threads:read`
-- REST: `POST /api/v1/threads/users/get`
+- REST: `GET /api/v1/threads/users/item`
 - Params: `channelId` (Required), `username` (Required)
 
 ## Locations
@@ -47,14 +47,14 @@ Search Threads location pages. Searches Threads location pages by query or coord
 Get Threads posts. Retrieves one or more Threads posts by ID.
 
 - Scope: `threads:read`
-- REST: `POST /api/v1/threads/posts/get`
+- REST: `GET /api/v1/threads/posts/item`
 - Params: `channelId` (Required), `postId` (Required)
 ### `threads_posts_list`
 
 List Threads posts. Lists the channel's Threads posts with normalized text, media URLs and permalinks.
 
 - Scope: `threads:read`
-- REST: `POST /api/v1/threads/posts/list`
+- REST: `GET /api/v1/threads/posts`
 - Params: `channelId` (Required), `limit` (Optional), `cursor` (Optional)
 ### `threads_posts_delete`
 
@@ -75,7 +75,7 @@ Create a Threads poll. Publishes a poll post with 2–4 options, optionally with
 Get Threads poll results. Fetches poll results for a Threads post.
 
 - Scope: `threads:read`
-- REST: `POST /api/v1/threads/posts/poll/get`
+- REST: `GET /api/v1/threads/posts/poll/item`
 - Params: `channelId` (Required), `threadId` (Required)
 ### `threads_posts_repost`
 
@@ -96,7 +96,7 @@ Remove a Threads repost. Removes a repost, identified either by repost ID or by 
 List Threads reposts. Lists the channel's reposts.
 
 - Scope: `threads:read`
-- REST: `POST /api/v1/threads/posts/reposts/list`
+- REST: `GET /api/v1/threads/posts/reposts`
 - Params: `channelId` (Required), `limit` (Optional), `cursor` (Optional)
 ### `threads_posts_quote`
 
@@ -110,7 +110,7 @@ Quote a Threads post. Quotes an existing Threads post with optional text, media 
 List Threads quote posts. Lists the channel's quote posts.
 
 - Scope: `threads:read`
-- REST: `POST /api/v1/threads/posts/quotes/list`
+- REST: `GET /api/v1/threads/posts/quotes`
 - Params: `channelId` (Required), `limit` (Optional), `cursor` (Optional)
 ### `threads_posts_create_quote`
 

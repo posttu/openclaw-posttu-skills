@@ -17,7 +17,7 @@ These tools act on a **connected Bluesky channel** in your Posttu workspace — 
 Get the authenticated Bluesky profile
 
 - Scope: `bluesky:read`
-- REST: `POST /api/v1/bluesky/account/me`
+- REST: `GET /api/v1/bluesky/account/me`
 - Params: `channelId` (Required)
 
 ## Lists
@@ -27,7 +27,7 @@ Get the authenticated Bluesky profile
 List Bluesky lists
 
 - Scope: `bluesky:read`
-- REST: `POST /api/v1/bluesky/lists`
+- REST: `GET /api/v1/bluesky/lists`
 - Params: `channelId` (Required)
 
 ## Users
@@ -78,7 +78,7 @@ List Bluesky mentions
 Get the Bluesky home feed
 
 - Scope: `bluesky:read`
-- REST: `POST /api/v1/bluesky/feeds`
+- REST: `GET /api/v1/bluesky/feeds`
 - Params: `channelId` (Required), `limit` (Optional), `cursor` (Optional)
 
 ## Conversations
@@ -95,14 +95,14 @@ Send a Bluesky DM
 List Bluesky conversations
 
 - Scope: `bluesky:read`
-- REST: `POST /api/v1/bluesky/conversations`
+- REST: `GET /api/v1/bluesky/conversations`
 - Params: `channelId` (Required), `limit` (Optional), `cursor` (Optional)
 ### `bluesky_conversations_messages`
 
 List Bluesky conversation messages
 
 - Scope: `bluesky:read`
-- REST: `POST /api/v1/bluesky/conversations/messages`
+- REST: `GET /api/v1/bluesky/conversations/messages`
 - Params: `channelId` (Required), `conversationId` (Required), `limit` (Optional), `cursor` (Optional)
 
 ## Posts
@@ -112,14 +112,14 @@ List Bluesky conversation messages
 Get Bluesky posts
 
 - Scope: `bluesky:read`
-- REST: `POST /api/v1/bluesky/posts/get`
+- REST: `GET /api/v1/bluesky/posts/item`
 - Params: `channelId` (Required), `postId` (Required)
 ### `bluesky_posts_list`
 
 List Bluesky posts
 
 - Scope: `bluesky:read`
-- REST: `POST /api/v1/bluesky/posts/list`
+- REST: `GET /api/v1/bluesky/posts`
 - Params: `channelId` (Required), `limit` (Optional), `cursor` (Optional)
 ### `bluesky_posts_delete`
 
@@ -192,5 +192,5 @@ Report a Bluesky comment
 Get a Bluesky comment thread
 
 - Scope: `bluesky:read`
-- REST: `POST /api/v1/bluesky/posts/comments/get`
+- REST: `GET /api/v1/bluesky/posts/comments/item`
 - Params: `channelId` (Required), `externalPostId` (Required), `depth` (Optional), `directRepliesOnly` (Optional)

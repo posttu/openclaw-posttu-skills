@@ -17,14 +17,14 @@ These tools act on a **connected RedGifs channel** in your Posttu workspace — 
 Get the authenticated RedGifs creator profile. Returns the RedGifs profile of the authenticated creator for the given channel, including username, verified status and engagement stats.
 
 - Scope: `redgifs:read`
-- REST: `POST /api/v1/redgifs/account/me`
+- REST: `GET /api/v1/redgifs/account/me`
 - Params: `channelId` (Required)
 ### `redgifs_tags`
 
 List RedGifs tags. Fetches the RedGifs tag taxonomy used for content tagging.
 
 - Scope: `redgifs:read`
-- REST: `POST /api/v1/redgifs/tags`
+- REST: `GET /api/v1/redgifs/tags`
 - Params: `channelId` (Required)
 
 ## Posts
@@ -34,14 +34,14 @@ List RedGifs tags. Fetches the RedGifs tag taxonomy used for content tagging.
 Get a RedGifs post. Retrieves a single RedGifs post (gif) by ID.
 
 - Scope: `redgifs:read`
-- REST: `POST /api/v1/redgifs/posts/get`
+- REST: `GET /api/v1/redgifs/posts/item`
 - Params: `channelId` (Required), `postId` (Required)
 ### `redgifs_posts_list`
 
 List RedGifs posts. Read clips from data.posts. The default page size is 10. Use new (default) or recent for latest, old or oldest for oldest first, best for views, or trending for trending clips. Pass data.nextCursor as cursor with the same order and limit until data.hasMore is false.
 
 - Scope: `redgifs:read`
-- REST: `POST /api/v1/redgifs/posts/list`
+- REST: `GET /api/v1/redgifs/posts`
 - Params: `channelId` (Required), `type` (Optional), `order` (Optional), `limit` (Optional), `cursor` (Optional)
 ### `redgifs_posts_aliases_create`
 
@@ -55,14 +55,14 @@ Create a RedGifs alias link. Create an alternate URL for a clip. RedGifs require
 List a gif's alias links. Requires a verified RedGifs creator. Pass the clip ID as gifId. A missing or inaccessible alias list may return HTTP 404.
 
 - Scope: `redgifs:read`
-- REST: `POST /api/v1/redgifs/posts/aliases/list`
+- REST: `GET /api/v1/redgifs/posts/aliases`
 - Params: `channelId` (Required), `gifId` (Required)
 ### `redgifs_posts_aliases_get`
 
 Get a RedGifs alias link. Requires a verified RedGifs creator. Pass the alias record’s id as aliasId. A missing alias returns HTTP 404.
 
 - Scope: `redgifs:read`
-- REST: `POST /api/v1/redgifs/posts/aliases/get`
+- REST: `GET /api/v1/redgifs/posts/aliases/item`
 - Params: `channelId` (Required), `aliasId` (Required)
 ### `redgifs_posts_aliases_delete`
 
@@ -100,5 +100,5 @@ Delete a RedGifs gif. Permanently deletes a RedGifs gif.
 Get RedGifs channel analytics. Read views and engagement for a verified RedGifs creator. Unverified creators receive HTTP 403 with code VerifiedOnly.
 
 - Scope: `redgifs:read`
-- REST: `POST /api/v1/redgifs/analytics`
+- REST: `GET /api/v1/redgifs/analytics`
 - Params: `channelId` (Required)

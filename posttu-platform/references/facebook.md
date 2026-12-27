@@ -17,14 +17,14 @@ These tools act on a **connected Facebook channel** in your Posttu workspace —
 Get the Facebook page profile
 
 - Scope: `facebook:read`
-- REST: `POST /api/v1/facebook/account/me`
+- REST: `GET /api/v1/facebook/account/me`
 - Params: `channelId` (Required), `userId` (Optional), `fields` (Optional)
 ### `facebook_account_picture`
 
 Get the Facebook page picture
 
 - Scope: `facebook:read`
-- REST: `POST /api/v1/facebook/account/picture`
+- REST: `GET /api/v1/facebook/account/picture`
 - Params: `channelId` (Required), `pageId` (Optional), `fields` (Optional)
 
 ## Analytics
@@ -34,14 +34,14 @@ Get the Facebook page picture
 Get Facebook page overview metrics
 
 - Scope: `facebook:read`
-- REST: `POST /api/v1/facebook/account/overview`
+- REST: `GET /api/v1/facebook/account/overview`
 - Params: `channelId` (Required), `pageId` (Optional), `fields` (Optional)
 ### `facebook_analytics`
 
 Query Facebook insights
 
 - Scope: `facebook:read`
-- REST: `POST /api/v1/facebook/analytics`
+- REST: `GET /api/v1/facebook/analytics`
 - Params: `channelId` (Required), `id` (Required), `metrics` (Optional), `since` (Optional), `until` (Optional), `period` (Optional), `breakdown` (Optional), `datePreset` (Optional), `showDescriptionFromApiDoc` (Optional)
 ### `facebook_posts_analytics_video`
 
@@ -58,14 +58,14 @@ Get Facebook video analytics
 List Facebook conversations
 
 - Scope: `facebook:read`
-- REST: `POST /api/v1/facebook/conversations`
+- REST: `GET /api/v1/facebook/conversations`
 - Params: `channelId` (Required), `fields` (Optional), `limit` (Optional)
 ### `facebook_conversations_messages`
 
 List Facebook conversation messages
 
 - Scope: `facebook:read`
-- REST: `POST /api/v1/facebook/conversations/messages`
+- REST: `GET /api/v1/facebook/conversations/messages`
 - Params: `channelId` (Required), `chatId` (Required)
 ### `facebook_conversations_message_send`
 
@@ -79,35 +79,35 @@ Send a Facebook DM
 Get a Facebook conversation
 
 - Scope: `facebook:read`
-- REST: `POST /api/v1/facebook/conversations/get`
+- REST: `GET /api/v1/facebook/conversations/item`
 - Params: `channelId` (Required), `conversationId` (Required), `fields` (Optional)
 ### `facebook_conversations_list`
 
 List conversations for a Facebook page
 
 - Scope: `facebook:read`
-- REST: `POST /api/v1/facebook/conversations/list`
+- REST: `GET /api/v1/facebook/conversations/list`
 - Params: `channelId` (Required), `pageId` (Optional), `fields` (Optional)
 ### `facebook_conversations_find`
 
 Find the conversation with a Facebook user
 
 - Scope: `facebook:read`
-- REST: `POST /api/v1/facebook/conversations/find`
+- REST: `GET /api/v1/facebook/conversations/find`
 - Params: `channelId` (Required), `userId` (Required)
 ### `facebook_conversations_owned`
 
 List conversations owned by the page
 
 - Scope: `facebook:read`
-- REST: `POST /api/v1/facebook/conversations/owned`
+- REST: `GET /api/v1/facebook/conversations/owned`
 - Params: `channelId` (Required), `ownedOnly` (Optional)
 ### `facebook_conversations_message_get`
 
 Get a Facebook message
 
 - Scope: `facebook:read`
-- REST: `POST /api/v1/facebook/conversations/message/get`
+- REST: `GET /api/v1/facebook/conversations/message/item`
 - Params: `channelId` (Required), `messageId` (Required), `fields` (Optional)
 ### `facebook_conversations_message_send_media`
 
@@ -131,14 +131,14 @@ Send Facebook images in a conversation
 Get a Facebook post
 
 - Scope: `facebook:read`
-- REST: `POST /api/v1/facebook/posts/get`
+- REST: `GET /api/v1/facebook/posts/item`
 - Params: `channelId` (Required), `postId` (Required)
 ### `facebook_posts_list`
 
 List Facebook posts
 
 - Scope: `facebook:read`
-- REST: `POST /api/v1/facebook/posts/list`
+- REST: `GET /api/v1/facebook/posts`
 - Params: `channelId` (Required), `limit` (Optional), `cursor` (Optional)
 ### `facebook_posts_delete`
 
@@ -152,7 +152,7 @@ Delete Facebook posts
 Get Facebook post overview metrics
 
 - Scope: `facebook:read`
-- REST: `POST /api/v1/facebook/posts/overview`
+- REST: `GET /api/v1/facebook/posts/overview`
 - Params: `channelId` (Required), `postId` (Required), `includeComments` (Optional), `since` (Optional), `until` (Optional), `period` (Optional)
 
 ## Comments

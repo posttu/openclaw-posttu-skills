@@ -55,7 +55,7 @@ Browse trending TikTok music. Browse a Commercial Music Library chart for a chan
 Get the authenticated TikTok profile. Returns the TikTok Business profile of the authenticated creator for the given channel.
 
 - Scope: `tiktok:read`
-- REST: `POST /api/v1/tiktok/account/me`
+- REST: `GET /api/v1/tiktok/account/me`
 - Params: `channelId` (Required)
 
 ## Posts
@@ -65,7 +65,7 @@ Get the authenticated TikTok profile. Returns the TikTok Business profile of the
 List TikTok posts. Lists the channel's TikTok videos, or fetches specific ones by Posttu post IDs, paginated.
 
 - Scope: `tiktok:read`
-- REST: `POST /api/v1/tiktok/posts/list`
+- REST: `GET /api/v1/tiktok/posts`
 - Params: `channelId` (Required), `postIds` (Optional), `limit` (Optional), `cursor` (Optional)
 ### `tiktok_posts_list_all`
 
@@ -103,7 +103,7 @@ Delete a TikTok comment. Deletes a TikTok comment by ID.
 List TikTok video comments. Lists a video's comments, paginated internally; extra parameters are forwarded to the TikTok API.
 
 - Scope: `tiktok:read`
-- REST: `POST /api/v1/tiktok/posts/comments/list`
+- REST: `GET /api/v1/tiktok/posts/comments`
 - Params: `channelId` (Required), `videoId` (Required), `maxComments` (Optional)
 
 ## Hashtags
@@ -123,33 +123,33 @@ Get TikTok hashtag suggestions. Fetches hashtag suggestions for a keyword; extra
 List mentioned TikTok posts. Queries the channel's mentioned posts dataset; extra parameters are forwarded to the TikTok API.
 
 - Scope: `tiktok:read`
-- REST: `POST /api/v1/tiktok/mentions/posts`
+- REST: `GET /api/v1/tiktok/mentions/posts`
 - Params: `channelId` (Required)
 ### `tiktok_mentions_post`
 
 Get a mentioned TikTok post. Fetches a single mentioned post; extra parameters are forwarded to the TikTok API.
 
 - Scope: `tiktok:read`
-- REST: `POST /api/v1/tiktok/mentions/post`
+- REST: `GET /api/v1/tiktok/mentions/post`
 - Params: `channelId` (Required), `item_id` (Required)
 ### `tiktok_mentions_keywords`
 
 List TikTok mention keywords. Queries the top mention-keyword dataset; extra parameters are forwarded to the TikTok API.
 
 - Scope: `tiktok:read`
-- REST: `POST /api/v1/tiktok/mentions/keywords`
+- REST: `GET /api/v1/tiktok/mentions/keywords`
 - Params: `channelId` (Required)
 ### `tiktok_mentions_hashtags_posts`
 
 List hashtag-mentioned TikTok posts. Queries the hashtag-mentioned posts dataset; extra parameters are forwarded to the TikTok API.
 
 - Scope: `tiktok:read`
-- REST: `POST /api/v1/tiktok/mentions/hashtags/posts`
+- REST: `GET /api/v1/tiktok/mentions/hashtags/posts`
 - Params: `channelId` (Required)
 ### `tiktok_mentions_hashtags_valid`
 
 Validate TikTok hashtags. Validates usable hashtags for a username; extra parameters are forwarded to the TikTok API.
 
 - Scope: `tiktok:read`
-- REST: `POST /api/v1/tiktok/mentions/hashtags/valid`
+- REST: `GET /api/v1/tiktok/mentions/hashtags/valid`
 - Params: `channelId` (Required), `username` (Required)
