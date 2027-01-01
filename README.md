@@ -1,7 +1,7 @@
 # OpenClaw & ClawHub Skills for Posttu
 
 [![ClawHub](https://img.shields.io/badge/ClawHub-posttu-6D28D9?style=flat-square)](https://clawhub.ai)
-[![MCP Server](https://img.shields.io/badge/MCP-764_Tools-111827?style=flat-square)](https://docs.posttu.com/mcp-server)
+[![MCP Server](https://img.shields.io/badge/MCP-763_Tools-111827?style=flat-square)](https://docs.posttu.com/mcp-server)
 [![Docs](https://img.shields.io/badge/Docs-docs.posttu.com-6D28D9?style=flat-square)](https://docs.posttu.com)
 [![License: MIT](https://img.shields.io/badge/License-MIT-green?style=flat-square)](./LICENSE)
 
@@ -53,7 +53,7 @@ For the example below, open [Simple MCP](https://posttu.com/dashboard/clipper?ag
 | Connection | Remote Streamable HTTP endpoint | Maximum tools | Clipper tools |
 | --- | --- | ---: | ---: |
 | Simple | `https://posttu.com/api/v1/mcp/simple` | 81 | 28 |
-| Full | `https://posttu.com/api/v1/mcp` | 764 | 46 |
+| Full | `https://posttu.com/api/v1/mcp` | 763 | 46 |
 
 The set returned by `tools/list` depends on the client, member and explicit grants. Simple can inspect projects, prepare private drafts and start approved jobs. Full adds file imports, private story assembly, transcript downloads, advanced analysis and opt-in job events. The [REST API](https://docs.posttu.com/api-reference/clipper/overview) also exposes a capabilities request.
 

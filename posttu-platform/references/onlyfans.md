@@ -168,11 +168,11 @@ List OnlyFans lists. Lists the creator's custom lists with pagination, search an
 - Params: `offset` (Optional), `limit` (Optional), `query` (Optional), `skip_users` (Optional), `view` (Optional), `filter` (Optional), `channelId` (Required)
 ### `onlyfans_lists_members`
 
-List users in OnlyFans lists. Fetches the fans belonging to the given list IDs.
+List OnlyFans members or look up users. Use `listId` for members or `ids` for known users. Profiles in `data` are keyed by user ID. For lists, pass `nextOffset` as `offset` until null.
 
 - Scope: `onlyfans:read`
 - REST: `POST /api/v1/onlyfans/lists/members`
-- Params: `ids` (Required), `channelId` (Required)
+- Params: `channelId` (Required), `listId` (Optional), `limit` (Optional), `offset` (Optional), `ids` (Optional)
 ### `onlyfans_lists_members_add`
 
 Add a fan to an OnlyFans list. Adds a fan to one of the creator's custom lists.

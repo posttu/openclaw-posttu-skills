@@ -108,7 +108,7 @@ List Fansly posts. Lists the channel's posts with normalized text, media URLs an
 - Params: `channelId` (Required), `limit` (Optional), `cursor` (Optional)
 ### `fansly_posts_comments_create`
 
-Create a Fansly post comment. Creates a comment or reply on a Fansly post with optional media and locked text.
+Create a Fansly post comment. Create a comment or reply. Set permissions on each media bundle or locked text block under messageData.fansly.
 
 - Scope: `fansly:write`
 - REST: `POST /api/v1/fansly/posts/comments/create`
@@ -122,25 +122,25 @@ Delete a Fansly post comment. Deletes a comment on a Fansly post.
 - Params: `channelId` (Required), `externalCommentId` (Required), `externalPostId` (Optional), `idempotencyKey` (Optional)
 ### `fansly_posts_edit`
 
-Edit a Fansly post. Edits an existing Fansly post. Requires the post id; every other field is optional.
+Edit a Fansly post. Edit a post by ID. Omit replyPermissions to preserve the current rules or send [] to clear them.
 
 - Scope: `fansly:write`
 - REST: `POST /api/v1/fansly/posts/edit`
-- Params: `channelId` (Required), `id` (Required), `content` (Optional), `wallIds` (Optional), `pinWallIds` (Optional), `attachments` (Optional), `scheduledFor` (Optional), `expiresAt` (Optional), `fypFlags` (Optional), `inReplyTo` (Optional), `quotedPostId` (Optional), `pinned` (Optional), `postReplyPermissionFlags` (Optional), `price` (Optional), `idempotencyKey` (Optional)
+- Params: `channelId` (Required), `id` (Required), `content` (Optional), `wallIds` (Optional), `pinWallIds` (Optional), `attachments` (Optional), `scheduledFor` (Optional), `expiresAt` (Optional), `fypFlags` (Optional), `inReplyTo` (Optional), `quotedPostId` (Optional), `pinned` (Optional), `replyPermissions` (Optional), `postReplyPermissionFlags` (Optional), `price` (Optional), `idempotencyKey` (Optional)
 ### `fansly_posts_reply_create`
 
-Create a Fansly post reply. Creates a reply on a Fansly post. `inReplyTo` is the id of the post being replied to.
+Create a Fansly post reply. Set inReplyTo to the parent post ID. Optional replyPermissions restrict replies to the new post.
 
 - Scope: `fansly:write`
 - REST: `POST /api/v1/fansly/posts/reply/create`
-- Params: `channelId` (Required), `id` (Optional), `content` (Optional), `wallIds` (Optional), `pinWallIds` (Optional), `attachments` (Optional), `scheduledFor` (Optional), `expiresAt` (Optional), `fypFlags` (Optional), `inReplyTo` (Required), `quotedPostId` (Optional), `pinned` (Optional), `postReplyPermissionFlags` (Optional), `price` (Optional), `idempotencyKey` (Optional)
+- Params: `channelId` (Required), `id` (Optional), `content` (Optional), `wallIds` (Optional), `pinWallIds` (Optional), `attachments` (Optional), `scheduledFor` (Optional), `expiresAt` (Optional), `fypFlags` (Optional), `inReplyTo` (Required), `quotedPostId` (Optional), `pinned` (Optional), `replyPermissions` (Optional), `postReplyPermissionFlags` (Optional), `price` (Optional), `idempotencyKey` (Optional)
 ### `fansly_posts_schedule`
 
-Schedule a Fansly post. Schedules a Fansly post. `scheduledFor` is a unix timestamp in seconds.
+Schedule a Fansly post. Schedule a Fansly post using scheduledFor in Unix seconds. Use inline replyPermissions for follower, subscriber, tip, follow-back or media purchase requirements.
 
 - Scope: `fansly:write`
 - REST: `POST /api/v1/fansly/posts/schedule`
-- Params: `channelId` (Required), `id` (Optional), `content` (Optional), `wallIds` (Optional), `pinWallIds` (Optional), `attachments` (Optional), `scheduledFor` (Optional), `expiresAt` (Optional), `fypFlags` (Optional), `inReplyTo` (Optional), `quotedPostId` (Optional), `pinned` (Optional), `postReplyPermissionFlags` (Optional), `price` (Optional), `idempotencyKey` (Optional)
+- Params: `channelId` (Required), `id` (Optional), `content` (Optional), `wallIds` (Optional), `pinWallIds` (Optional), `attachments` (Optional), `scheduledFor` (Optional), `expiresAt` (Optional), `fypFlags` (Optional), `inReplyTo` (Optional), `quotedPostId` (Optional), `pinned` (Optional), `replyPermissions` (Optional), `postReplyPermissionFlags` (Optional), `price` (Optional), `idempotencyKey` (Optional)
 ### `fansly_posts_scheduled_list`
 
 List scheduled Fansly posts. Lists all scheduled posts for the channel.
@@ -223,7 +223,7 @@ Get Fansly media bundles by IDs. Fetches Fansly account media bundles for the gi
 - Params: `channelId` (Required), `ids` (Required)
 ### `fansly_media_permissions_update`
 
-Update Fansly media offer permissions. Updates access permissions, price, whitelist, or tags on an account media item or media bundle.
+Update Fansly media offer permissions. Set inline permissions on an existing media offer or bundle. Use [{ "price": 10 }] for $10 or [] to clear restrictions. Omit whitelist to keep the audience.
 
 - Scope: `fansly:write`
 - REST: `POST /api/v1/fansly/media/permissions/update`
@@ -341,11 +341,11 @@ Announce typing in a Fansly chat. Sends a typing indicator for a chat group.
 - Params: `channelId` (Required), `groupId` (Required), `idempotencyKey` (Optional)
 ### `fansly_conversations_message_send`
 
-Send a Fansly direct message. Sends a direct message in a chat group with optional media, locked text and whitelisted accounts.
+Send a Fansly direct message. Send public text in messageData.message. For paid text use messageData.fansly.lockedText with permissions on each block. Media is optional. Set media rules on each messageData.fansly.media bundle.
 
 - Scope: `fansly:write`
 - REST: `POST /api/v1/fansly/conversations/message/send`
-- Params: `channelId` (Required), `chatId` (Required), `messageData` (Required), `whitelist` (Optional), `idempotencyKey` (Optional)
+- Params: `channelId` (Required), `chatId` (Required), `platform` (Optional), `messageData` (Required), `whitelist` (Optional), `idempotencyKey` (Optional)
 ### `fansly_conversations_message_delete`
 
 Delete a Fansly message. Deletes a sent message by ID.
