@@ -4,7 +4,7 @@ This card outlines the governance, identity, and risk mitigations for the Posttu
 
 ## 1. Identity & Metadata
 * **Skill Name**: `posttu`
-* **Version**: `2.6.0`
+* **Version**: `2.7.0`
 * **Maintainer / Owner**: Posttu Core Team (`support@posttu.com`)
 * **Target Integration**: Posttu MCP Server (`/api/v1/mcp`, MCP `2026-07-28` & `2025-11-25` Streamable HTTP), REST API (`/api/v1/*`), and `@posttu/sdk`
 
@@ -13,6 +13,7 @@ This skill enables AI agents to interact with the Posttu workspace API to:
 * Discover connected channels, finalize uploaded media, and draft, schedule, update, delete, approve, reject, or bulk-upload social media content.
 * Reconcile post receipts by ID and stop one automatic retry sequence after confirmation.
 * Query chronological publishing schedules and manage workspace tags.
+* Search stored inbox items in natural language or by username, display name, date, sentiment, and workflow state with `search_inbox` (requires `inbox:read`).
 * Read, triage, moderate, and reply to direct messages, comments, mentions, and social listening monitors in the unified inbox.
 * Create, configure, dry-run, attach, activate, convert, and monitor Simple Automations (`/api/v1/automations/*`) and DAG automation workflows (`/api/v1/workflow/*`).
 * Use [Clipper](references/clipper.md) to find recordings, estimate and run approved jobs, trace source passages, edit clips, render private Media, save draft posts and propose rules and event subscriptions.
