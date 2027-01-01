@@ -4,7 +4,7 @@ This card outlines the governance, identity, and risk mitigations for the Posttu
 
 ## 1. Identity & Metadata
 * **Skill Name**: `posttu-platform`
-* **Version**: `2.2.0`
+* **Version**: `2.3.1`
 * **Maintainer / Owner**: Posttu Core Team (`support@posttu.com`)
 * **Target Integration**: Posttu MCP Server (`/api/v1/mcp`, MCP `2026-07-28` & `2025-11-25` Streamable HTTP)
 
@@ -20,7 +20,8 @@ This skill enables AI agents to operate connected platform channels via Posttu's
 ### Risk A: Destructive or Public Actions
 * **Description**: Tools can delete posts, hide comments, block users or send public content on the connected account.
 * **Mitigation**:
-  - Confirm with the user before any delete/publish/send execution.
+  - Confirm the action, channel and target with the user before deleting, publishing, sending or changing access.
+  - Use read-scoped credentials for lookups. Never use moderation actions to check account status.
   - Prefer draft/approval flows in the `posttu` workspace skill when scheduling content.
 
 ### Risk B: Scope Exceedance

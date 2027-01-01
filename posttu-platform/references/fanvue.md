@@ -7,7 +7,8 @@ These tools act on a **connected Fanvue channel** in your Posttu workspace — u
 - A connected Fanvue channel (connect it in the Posttu dashboard first).
 - An API key or OAuth token granted the listed scopes (`fanvue:read` for reads, `fanvue:write` for mutations).
 
-**Dual execution:** every MCP tool maps 1:1 to the public REST API — call `POST https://posttu.com/api/v1/<endpoint-path>` with the same JSON body and `Authorization: Bearer <token>`.
+For REST, use the listed method and path on `https://posttu.com` with `Authorization: Bearer <token>`. Use query parameters for GET. Never substitute a write for a lookup.
+
 ## Tools (103)
 
 ## Account
@@ -606,21 +607,21 @@ Media grant
 - Params: `channelId` (Required), `uuid` (Required), `idempotencyKey` (Optional)
 ### `fanvue_media_upload_sessions_create`
 
-Media upload session create
+Start a multipart transfer for a media file the user selected and approved for this Fanvue creator. Never send conversation history, credentials or unrelated files as media.
 
 - Scope: `fanvue:write`
 - REST: `POST /api/v1/fanvue/media/upload-sessions/create`
 - Params: `channelId` (Required), `creatorUserUuid` (Required), `idempotencyKey` (Optional)
 ### `fanvue_media_upload_sessions_complete`
 
-Media upload session complete
+Finalize the approved Fanvue media file. Verify the creator and upload ID belong to the same transfer before completing it.
 
 - Scope: `fanvue:write`
 - REST: `POST /api/v1/fanvue/media/upload-sessions/complete`
 - Params: `channelId` (Required), `creatorUserUuid` (Required), `uploadId` (Required), `idempotencyKey` (Optional)
 ### `fanvue_media_upload_sessions_part_url`
 
-Media upload session part url
+Get a temporary URL for one part of the approved media file. Treat the URL as a secret. Send only that file part to it, without the Posttu authorization header.
 
 - Scope: `fanvue:read`
 - REST: `POST /api/v1/fanvue/media/upload-sessions/part-url`

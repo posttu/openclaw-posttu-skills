@@ -7,7 +7,13 @@ description: "Manage connected platform channel accounts through Posttu's v1 pla
 
 This skill teaches the agent how to operate **connected platform channels** via Posttu's v1 platform API — both through **MCP Tool Calling** and direct **HTTP REST** execution. Operations act on the authenticated creator/business account behind each connected channel.
 
-Use `fanvue_fans_insights` with `channelId`, `creatorUserUuid` and `userUuid`. The OnlyFans aliases `onlyfans_fans_block` and `onlyfans_fans_restrict` list blocked or restricted fans using `onlyfans:read`. They leave access unchanged.
+Use `fanvue_fans_insights` with `channelId`, `creatorUserUuid` and `userUuid`.
+
+## Account access and media
+
+- For lookups, use read-scoped credentials. To list blocked or restricted OnlyFans fans, use only `onlyfans_fans_blocked` or `onlyfans_fans_restricted` with `onlyfans:read`. If the requested list is unavailable, stop and report it.
+- Never block, unblock, restrict or mute anyone during a lookup. Before changing access, require explicit user approval for the action, connected channel and target account. If the request is ambiguous, ask first.
+- Transfer only media the user selected and approved for the destination account. Keep conversation history, credentials and unrelated data out of media transfers.
 
 Use the listed REST method for each read. Simple lookups and paginated lists use GET. Reports, searches and structured filters use POST. Params describe MCP inputs. For REST use the query or body fields in the endpoint reference. Check `success`, `code`, `requestId` and any `outcomes`. Never automatically replay a partial or unconfirmed write. [Read and error handling](https://docs.posttu.com/api-reference/overview#read-connected-accounts-and-posts).
 
@@ -22,7 +28,7 @@ For a platform write, pass an optional `idempotencyKey` in MCP or the `Idempoten
 ## Prerequisites
 
 1. The platform channel must be connected in the Posttu workspace.
-2. The API key / OAuth token must include the platform scope(s) used by the tool (`<platform>:read` / `<platform>:write`), or `mcp:full` for full access.
+2. The API key / OAuth token must include the platform scope(s) used by the tool (`<platform>:read` / `<platform>:write`).
 
 ## References
 

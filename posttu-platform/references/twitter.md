@@ -7,7 +7,8 @@ These tools act on a **connected Twitter channel** in your Posttu workspace — 
 - A connected Twitter channel (connect it in the Posttu dashboard first).
 - An API key or OAuth token granted the listed scopes (`twitter:read` for reads, `twitter:write` for mutations).
 
-**Dual execution:** every MCP tool maps 1:1 to the public REST API — call `POST https://posttu.com/api/v1/<endpoint-path>` with the same JSON body and `Authorization: Bearer <token>`.
+For REST, use the listed method and path on `https://posttu.com` with `Authorization: Bearer <token>`. Use query parameters for GET. Never substitute a write for a lookup.
+
 ## Tools (15)
 
 ## Account

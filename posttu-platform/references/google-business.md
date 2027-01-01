@@ -7,7 +7,8 @@ These tools act on a **connected Google Business channel** in your Posttu worksp
 - A connected Google Business channel (connect it in the Posttu dashboard first).
 - An API key or OAuth token granted the listed scopes (`google-business:read` for reads, `google-business:write` for mutations).
 
-**Dual execution:** every MCP tool maps 1:1 to the public REST API — call `POST https://posttu.com/api/v1/<endpoint-path>` with the same JSON body and `Authorization: Bearer <token>`.
+For REST, use the listed method and path on `https://posttu.com` with `Authorization: Bearer <token>`. Use query parameters for GET. Never substitute a write for a lookup.
+
 ## Tools (11)
 
 ## Account

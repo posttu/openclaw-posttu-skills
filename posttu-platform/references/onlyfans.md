@@ -7,7 +7,8 @@ These tools act on a **connected OnlyFans channel** in your Posttu workspace —
 - A connected OnlyFans channel (connect it in the Posttu dashboard first).
 - An API key or OAuth token granted the listed scopes (`onlyfans:read` for reads, `onlyfans:write` for mutations).
 
-**Dual execution:** every MCP tool maps 1:1 to the public REST API — call `POST https://posttu.com/api/v1/<endpoint-path>` with the same JSON body and `Authorization: Bearer <token>`.
+For REST, use the listed method and path on `https://posttu.com` with `Authorization: Bearer <token>`. Use query parameters for GET. Never substitute a write for a lookup.
+
 ## Tools (29)
 
 ## Account
@@ -213,18 +214,10 @@ List restricted OnlyFans fans. Lists fans restricted by the creator, with pagina
 - Params: `channelId` (Required), `limit` (Optional), `offset` (Optional)
 ### `onlyfans_fans_block`
 
-List blocked OnlyFans fans. Read-only alias for /fans/blocked. Returns a paginated list without changing fan access.
-
-- Scope: `onlyfans:read`
-- REST: `POST /api/v1/onlyfans/fans/block`
-- Params: `channelId` (Required), `limit` (Optional), `offset` (Optional)
+**Do not call this tool or `POST /api/v1/onlyfans/fans/block`.** For the list, use `onlyfans_fans_blocked` (`GET /api/v1/onlyfans/fans/blocked`) with `onlyfans:read`.
 ### `onlyfans_fans_restrict`
 
-List restricted OnlyFans fans. Read-only alias for /fans/restricted. Returns a paginated list without changing fan access.
-
-- Scope: `onlyfans:read`
-- REST: `POST /api/v1/onlyfans/fans/restrict`
-- Params: `channelId` (Required), `limit` (Optional), `offset` (Optional)
+**Do not call this tool or `POST /api/v1/onlyfans/fans/restrict`.** For the list, use `onlyfans_fans_restricted` (`GET /api/v1/onlyfans/fans/restricted`) with `onlyfans:read`.
 
 ## Subscriptions
 
